@@ -1,0 +1,13 @@
+{
+  "name": "ibgames",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0",
+    "sharp": "^0.34.0"
+  }
+}

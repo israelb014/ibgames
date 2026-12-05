@@ -1,0 +1,179 @@
+{
+  "owner": "israelb014",
+  "topic": "ibgames",
+  "siteUrl": "https://israelb014.github.io/ibgames/",
+  "shortUrl": "https://ib-fix.com/games",
+  "ogPicks": [
+    "hatzava-hakatan",
+    "hamoshav",
+    "pitzutz-gadol",
+    "mishmeret-layla"
+  ],
+  "categories": [
+    "פלטפורמה ופעולה",
+    "משחקי ילדים",
+    "חשיבה ומילים",
+    "משחקים עם חברים",
+    "סימולציה",
+    "קלפים ולוח"
+  ],
+  "seed": [
+    "kfitsa-gdola",
+    "pitzutz-gadol",
+    "hamoshav",
+    "hatzava-hakatan",
+    "mitbach-balagan",
+    "merotz-wiki",
+    "sulam-milim",
+    "alufei-hashelet",
+    "beit-hamischakim",
+    "hamaabada",
+    "gan-mishakim",
+    "mishmeret-layla",
+    "mishmeret-layla-pc",
+    "dorak",
+    "alias",
+    "slideAclaude",
+    "carlogogame",
+    "ib-of-two",
+    "ramon40",
+    "flappy"
+  ],
+  "exclude": [
+    "ibgames"
+  ],
+  "overrides": {
+    "kfitsa-gdola": {
+      "name": "קפיצה גדולה",
+      "desc": "פלטפורמר דו־ממדי בעברית: ארבעה עולמות, שלבי בונוס ושלושה בוסים",
+      "category": "פלטפורמה ופעולה",
+      "play": "https://israelb014.github.io/kfitsa-gdola/play/",
+      "shot": {
+        "clicks": [
+          "text=לחצו כדי להתחיל",
+          "text=משחק חדש",
+          "text=יוצאים לדרך",
+          "key:Enter",
+          "key:Enter",
+          "key:Enter"
+        ],
+        "afterWait": 3500
+      }
+    },
+    "pitzutz-gadol": {
+      "name": "פיצוץ גדול",
+      "desc": "מבוך ורימונים: ארבעה עולמות, ארבעה בוסים ומצב קרב נגד בוטים",
+      "category": "פלטפורמה ופעולה",
+      "download": "https://israelb014.github.io/pitzutz-gadol/",
+      "art": "https://israelb014.github.io/pitzutz-gadol/img/title.png"
+    },
+    "hamoshav": {
+      "name": "המושב",
+      "desc": "משחק חווה איזומטרי: שותלים, משקים, קוצרים ומוכרים בשוק",
+      "category": "סימולציה",
+      "play": "https://israelb014.github.io/hamoshav/"
+    },
+    "hatzava-hakatan": {
+      "name": "הצבא הקטן",
+      "desc": "מגייסים חיילים ויוצאים למסע של 48 שלבים עד הקרב מול שר השדים",
+      "category": "פלטפורמה ופעולה",
+      "play": "https://israelb014.github.io/hatzava-hakatan/"
+    },
+    "mitbach-balagan": {
+      "name": "מטבח בלגן",
+      "desc": "בישול שיתופי לכל המשפחה מול הטלוויזיה, והטלפונים הם השלטים",
+      "category": "משחקים עם חברים",
+      "play": "https://israelb014.github.io/mitbach-balagan/"
+    },
+    "merotz-wiki": {
+      "name": "מרוץ ויקי",
+      "desc": "מרוץ בין ערכים בוויקיפדיה העברית, רק דרך הקישורים שבתוך הערך",
+      "category": "חשיבה ומילים",
+      "play": "https://israelb014.github.io/merotz-wiki/"
+    },
+    "sulam-milim": {
+      "name": "סולם מילים",
+      "desc": "מחליפים אות אחת בכל צעד ומטפסים ממילה למילה עד המטרה",
+      "category": "חשיבה ומילים",
+      "play": "https://israelb014.github.io/sulam-milim/",
+      "shot": {
+        "clicks": [
+          "button[aria-label]"
+        ]
+      }
+    },
+    "alufei-hashelet": {
+      "name": "אלופי השלט",
+      "desc": "משחק אנדרואיד שמלמד ילדים ללכת, לנהוג ולכוון עם שלט DualSense",
+      "category": "משחקי ילדים",
+      "download": "https://israelb014.github.io/alufei-hashelet/",
+      "art": "https://israelb014.github.io/alufei-hashelet/img/walk.jpg"
+    },
+    "beit-hamischakim": {
+      "name": "בית המשחקים",
+      "desc": "משחקי משפחה לטלוויזיה ולדפדפן, עד ארבעה שחקנים וכפתור אחד לכל אחד",
+      "category": "משחקים עם חברים",
+      "play": "https://israelb014.github.io/beit-hamischakim/"
+    },
+    "hamaabada": {
+      "name": "המעבדה",
+      "desc": "סימולטור מעבדת תיקונים: מחשבים, ניידים, קונסולות וטלפונים",
+      "category": "סימולציה",
+      "download": "https://israelb014.github.io/hamaabada/",
+      "art": "https://israelb014.github.io/hamaabada/shots/hero.jpg"
+    },
+    "gan-mishakim": {
+      "name": "גן משחקים",
+      "desc": "משחקים לימודיים לילדים: חשבון, אותיות, אנגלית, שעון וציור",
+      "category": "משחקי ילדים",
+      "play": "https://israelb014.github.io/gan-mishakim/"
+    },
+    "mishmeret-layla": {
+      "name": "משמרת לילה",
+      "desc": "משחק יריות על מסילה בתלת־ממד, ישר בדפדפן",
+      "category": "פלטפורמה ופעולה",
+      "play": "https://israelb014.github.io/mishmeret-layla/"
+    },
+    "mishmeret-layla-pc": {
+      "name": "משמרת לילה – מהדורת PC",
+      "desc": "משחק יריות ארקייד על מסילה, בגרסה מלאה למחשב",
+      "category": "פלטפורמה ופעולה",
+      "download": "https://israelb014.github.io/mishmeret-layla-pc/",
+      "art": "https://israelb014.github.io/mishmeret-layla-pc/shots/1.jpg"
+    },
+    "dorak": {
+      "name": "דוראק",
+      "desc": "משחק הקלפים הרוסי הקלאסי, אחד על אחד מול המחשב",
+      "category": "קלפים ולוח",
+      "play": "https://israelb014.github.io/dorak/",
+      "shot": {
+        "clicks": [
+          "text=התחל משחק"
+        ]
+      }
+    },
+    "slideAclaude": {
+      "name": "סלייד־א־לאמה",
+      "desc": "דו־קרב התאמות על לוח 5×5, בהשראת משחק הלאמות מ־ICQ",
+      "category": "קלפים ולוח",
+      "play": "https://israelb014.github.io/slideAclaude/",
+      "shot": {
+        "clicks": [
+          "text=כניסה למקדש"
+        ]
+      }
+    },
+    "ib-of-two": {
+      "name": "IB of Two",
+      "desc": "משחק יריות בגוף שלישי לשני שכירי חרב, בשיתוף פעולה",
+      "category": "משחקים עם חברים",
+      "download": "https://israelb014.github.io/ib-of-two/",
+      "art": "https://israelb014.github.io/ib-of-two/img/shot1.jpg"
+    },
+    "ramon40": {
+      "name": "רמון 40",
+      "desc": "מרוץ אופנועים על כבישי ישראל: מכתש רמון, ים המלח והעלייה לירושלים",
+      "category": "פלטפורמה ופעולה"
+    }
+  }
+}
