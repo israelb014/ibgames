@@ -65,15 +65,40 @@ jobs:
           cp -r index.html games.json images favicon.svg favicon-32.png apple-touch-icon.png _site/
           touch _site/.nojekyll
 
+      # Source = "GitHub Actions" → actions/deploy-pages. Pages not set up that way (the Actions token
+      # cannot create a Pages site) → publish the same folder to the gh-pages branch instead.
+      - name: Pages mode
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)
+          echo "Pages build_type: ${T:-none}"
+          if [ "$T" = "workflow" ]; then echo "actions=1" >> "$GITHUB_OUTPUT"; else echo "actions=0" >> "$GITHUB_OUTPUT"; fi
+
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
+        if: steps.mode.outputs.actions == '1'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.mode.outputs.actions == '1'
         with:
           path: _site
 
+      - name: Publish to gh-pages branch
+        if: steps.mode.outputs.actions != '1'
+        run: |
+          cd _site
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Deploy ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+
+    outputs:
+      actions: ${{ steps.mode.outputs.actions }}
+
   deploy:
     needs: build
+    if: needs.build.outputs.actions == '1'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

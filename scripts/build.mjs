@@ -138,8 +138,8 @@ function looksLikeDownloadPage(html) {
 async function describe(repo) {
   const o = CONFIG.overrides[repo] || {};
   const info = await gh(`repos/${OWNER}/${repo}`);
-  if (!info) return { skip: 'המאגר לא נמצא' };
-  if (info.private) return { skip: 'מאגר פרטי – אין קישור ציבורי' };
+  if (!info) return { skip: 'מאגר פרטי או לא קיים – אין קישור ציבורי' };
+  if (info.private) return { skip: 'מאגר פרטי או לא קיים – אין קישור ציבורי' };
   if (info.archived && !o.play) return { skip: 'מאגר בארכיון' };
   if (info.size === 0) return { skip: 'מאגר ריק' };
 
