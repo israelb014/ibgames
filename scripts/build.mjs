@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 // IB Games – builds games.json and images/ from GitHub.
 //
-// The game list = every public repo of the owner with the topic in games.config.json ("ibgames"),
-// plus the "seed" list there (repos that existed before the topic was used). A game is kept only
-// if its link really works (HTTP 200 play page, download page, or an existing release).
+// The game list comes from three sources:
+//   1. games.config.json – the "seed" list + "overrides" (name, desc, category, status, links…)
+//   2. every public repo of the owner that has an ibgames.json file in its root (wins over 1)
+//   3. repos with the topic in games.config.json ("ibgames")
+// A game is kept only if its link really works (HTTP 200 play page, download page, or an existing
+// release) – except status "soon" (בקרוב), which is listed even without a link.
 //
 // Images: browser games get a 1280x720 Playwright screenshot, download-only games get their best
 // art on a blurred 16:9 background, and anything else gets a generated cover.
@@ -45,6 +48,47 @@ async function gh(endpoint, params = {}) {
     if (/Not Found|404|empty/i.test(msg)) return null;
     throw new Error(`gh api ${endpoint}: ${msg.slice(0, 300)}`);
   }
+}
+
+// all public repos of the owner (users/:owner/repos; falls back to search where that path is not served)
+async function publicRepos() {
+  const out = [];
+  try {
+    for (let page = 1; page <= 10; page++) {
+      const res = await gh(`users/${OWNER}/repos`, { per_page: 100, page, type: 'owner' });
+      if (!Array.isArray(res) || !res.length) break;
+      out.push(...res);
+      if (res.length < 100) break;
+    }
+  } catch {
+    for (let page = 1; page <= 10; page++) {
+      const res = await gh('search/repositories', { q: `user:${OWNER} fork:true`, per_page: 100, page });
+      const items = res?.items || [];
+      out.push(...items);
+      if (items.length < 100) break;
+    }
+  }
+  return out.filter((r) => !r.private && !r.fork && !r.archived && r.size > 0);
+}
+
+const STATUSES = ['ready', 'wip', 'soon'];
+
+// ibgames.json in a repo's root → override fields (null when the file is missing or invalid)
+async function readManifest(repo, branch = 'HEAD') {
+  const url = `${process.env.IBGAMES_RAW_BASE || "https://raw.githubusercontent.com"}/${OWNER}/${repo}/${branch}/ibgames.json`; // env: tests only
+  const r = await httpGet(url, { text: true, timeout: 15000 });
+  if (r.status !== 200 || !r.body) return null;
+  let m;
+  try { m = JSON.parse(r.body.replace(/^\uFEFF/, '')); } catch { log(`   ${repo}/ibgames.json is not valid JSON – ignored`); return null; }
+  if (!m || typeof m !== 'object' || Array.isArray(m)) return null;
+  const o = {};
+  if (typeof m.name === 'string' && m.name.trim()) o.name = m.name.trim();
+  const desc = m.description ?? m.desc;
+  if (typeof desc === 'string' && desc.trim()) o.desc = desc.trim();
+  if (CONFIG.categories.includes(m.category)) o.category = m.category;
+  if (STATUSES.includes(m.status)) o.status = m.status;
+  for (const k of ['play', 'download', 'art']) if (typeof m[k] === 'string' && /^https?:\/\//.test(m[k])) o[k] = m[k];
+  return o;
 }
 
 async function topicRepos() {
@@ -135,17 +179,32 @@ function looksLikeDownloadPage(html) {
 }
 
 // ---------- discovery ----------
-async function describe(repo) {
-  const o = CONFIG.overrides[repo] || {};
-  const info = await gh(`repos/${OWNER}/${repo}`);
-  if (!info) return { skip: 'מאגר פרטי או לא קיים – אין קישור ציבורי' };
-  if (info.private) return { skip: 'מאגר פרטי או לא קיים – אין קישור ציבורי' };
-  if (info.archived && !o.play) return { skip: 'מאגר בארכיון' };
-  if (info.size === 0) return { skip: 'מאגר ריק' };
+function soonOnly(repo, o, info) {
+  if (!o.name) return { skip: 'בקרוב, אבל בלי שם' };
+  return {
+    game: {
+      repo, name: o.name, desc: oneLine(o.desc || ''), category: CONFIG.categories.includes(o.category) ? o.category : guessCategory(`${o.name} ${o.desc || ''}`),
+      status: 'soon', platforms: [], type: 'soon', url: null, repoUrl: info?.private === false ? info.html_url : null, releaseUrl: null,
+      image: `images/${repo}.webp`, updated: (info?.pushed_at || '').slice(0, 10) || new Date().toISOString().slice(0, 10), pushedAt: info?.pushed_at || 'soon',
+    },
+    pagesHtml: '', pagesUrl: '', info, override: o,
+  };
+}
 
-  const readmeRes = await gh(`repos/${OWNER}/${repo}/readme`);
+const tryGh = (endpoint, params) => gh(endpoint, params).catch(() => null);
+
+async function describe(repo, manifest, scannedInfo) {
+  // ibgames.json wins over games.config.json, field by field
+  const o = { ...(CONFIG.overrides[repo] || {}), ...(manifest || {}) };
+  const status = STATUSES.includes(o.status) ? o.status : 'ready';
+  const info = (await tryGh(`repos/${OWNER}/${repo}`)) || scannedInfo || null;
+  const unusable = !info ? 'מאגר פרטי או לא קיים – אין קישור ציבורי' : info.private ? 'מאגר פרטי או לא קיים – אין קישור ציבורי'
+    : info.archived && !o.play ? 'מאגר בארכיון' : info.size === 0 ? 'מאגר ריק' : null;
+  if (unusable) return status === 'soon' ? soonOnly(repo, o, info) : { skip: unusable };
+
+  const readmeRes = await tryGh(`repos/${OWNER}/${repo}/readme`);
   const readme = readmeRes?.content ? Buffer.from(readmeRes.content, 'base64').toString('utf8') : '';
-  const release = await gh(`repos/${OWNER}/${repo}/releases/latest`);
+  const release = await tryGh(`repos/${OWNER}/${repo}/releases/latest`);
   const assets = release?.assets?.map((a) => a.name) || [];
 
   const pagesUrl = info.has_pages ? `https://${OWNER.toLowerCase()}.github.io/${repo}/` : (info.homepage || '');
@@ -170,7 +229,10 @@ async function describe(repo) {
       if ((await httpGet(release.html_url)).status === 200) download = release.html_url;
     }
   }
-  if (!play && !download) return { skip: pagesUrl || release ? 'הקישור לא עובד' : 'אין אתר משחק ואין גרסה להורדה' };
+  if (!play && !download) {
+    if (status === 'soon') return soonOnly(repo, { ...o, name: o.name || readmeName(readme) || repo, desc: o.desc || info.description || readmeSummary(readme) }, info);
+    return { skip: pagesUrl || release ? 'הקישור לא עובד' : 'אין אתר משחק ואין גרסה להורדה' };
+  }
 
   const pageHtml = play ? (play === pagesUrl ? pagesHtml : (await httpGet(play, { text: true })).body || pagesHtml) : pagesHtml;
   const titleName = pageTitle(pageHtml).split(/\s[|–—-]\s/)[0].trim();
@@ -187,6 +249,7 @@ async function describe(repo) {
       name,
       desc: oneLine(desc),
       category,
+      status,
       platforms: platformsFrom(assets, !!play),
       type: play ? 'play' : 'download',
       url: play || download,
@@ -295,7 +358,7 @@ async function findRepoArt(d) {
   // images on the landing page (skip tiny icons/logos first, use them as last resort)
   for (const m of d.pagesHtml.matchAll(/<img[^>]+src=["']([^"']+\.(?:png|jpe?g|webp))["']/gi)) list.push(new URL(m[1], d.pagesUrl).href);
   // art files committed in the repo
-  const tree = await gh(`repos/${OWNER}/${d.game.repo}/git/trees/${d.info.default_branch}`, { recursive: '1' });
+  const tree = d.info && !d.info.private ? await tryGh(`repos/${OWNER}/${d.game.repo}/git/trees/${d.info.default_branch}`, { recursive: '1' }) : null;
   const files = (tree?.tree || []).filter((t) => t.type === 'blob' && /\.(png|jpe?g|webp)$/i.test(t.path) && !/node_modules|addons\/|third.?party|polyhaven|textures?\/|fonts?\//i.test(t.path));
   const score = (p) => (/title|cover|hero|banner|screenshot|shot|design|mockup|og\./i.test(p) ? 3 : 0) + (/icon|logo|ic_launcher|playstore/i.test(p) ? 1 : 0);
   files.filter((f) => score(f.path) > 0 && f.size > 8000).sort((x, y) => score(y.path) - score(x.path) || y.size - x.size).slice(0, 4)
@@ -355,16 +418,20 @@ async function iconCover(iconPng, game) {
 
 async function makeOgCollage(games) {
   const preferred = (CONFIG.ogPicks || []).map((r) => games.find((g) => g.repo === r)).filter(Boolean);
-  const picks = [...new Set([...preferred, ...games.filter((g) => g.type === 'play')])].slice(0, 4);
-  while (picks.length < 4 && games[picks.length]) picks.push(games[picks.length]);
-  const imgs = await Promise.all(picks.map(async (g) => `data:image/webp;base64,${(await fs.readFile(path.join(ROOT, g.image))).toString('base64')}`));
+  const picks = [...new Set([...preferred, ...games.filter((g) => g.type === 'play' && g.status !== 'soon'), ...games])].slice(0, 4);
+  const imgs = await Promise.all(picks.map(async (g) => ({ src: `data:image/webp;base64,${(await fs.readFile(path.join(ROOT, g.image))).toString('base64')}`, status: g.status })));
+  const RIB = { wip: 'בבנייה', soon: 'בקרוב' };
   const b = await getBrowser();
   const page = await b.newPage({ viewport: { width: 1200, height: 630 } });
   await page.setContent(`<!doctype html><html dir="rtl"><head><meta charset="utf-8">
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;900&display=block" rel="stylesheet">
   <style>html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0b0a16;font-family:Heebo,sans-serif}
   .grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;padding:10px}
-  .grid img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+  .cell{position:relative;overflow:hidden;border-radius:18px}
+  .cell img{width:100%;height:100%;object-fit:cover;display:block}
+  .cell.wip img{opacity:.85}.cell.soon img{filter:grayscale(1) brightness(.6)}
+  .rib{position:absolute;top:30px;left:-52px;width:200px;transform:rotate(-45deg);text-align:center;font:900 22px Heebo,sans-serif;color:#fff;padding:6px 0;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:2}
+  .rib.wip{background:linear-gradient(90deg,#ff9f1a,#ff7a00)}.rib.soon{background:linear-gradient(90deg,#5b6b9a,#46557f)}
   .shade{position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 50%, rgba(11,10,22,.95), rgba(11,10,22,.78) 60%, rgba(11,10,22,.45))}
   .badge{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:10px}
   .logo{display:flex;align-items:center;gap:22px;direction:ltr}
@@ -372,7 +439,7 @@ async function makeOgCollage(games) {
   .mark svg{width:70px;height:70px}
   .t{font-size:118px;font-weight:900;letter-spacing:-3px;line-height:1}
   .s{font-size:40px;font-weight:500;opacity:.9}</style></head><body>
-  <div class="grid">${imgs.map((s) => `<img src="${s}">`).join('')}</div><div class="shade"></div>
+  <div class="grid">${imgs.map((i) => `<div class="cell ${i.status}"><img src="${i.src}">${RIB[i.status] ? `<span class="rib ${i.status}">${RIB[i.status]}</span>` : ''}</div>`).join('')}</div><div class="shade"></div>
   <div class="badge"><div class="logo"><div class="mark">${LOGO_SVG}</div><div class="t">IB Games</div></div>
   <div class="s">${games.length} משחקים בעברית, חינם · לשחק בדפדפן או להוריד</div></div></body></html>`, { waitUntil: 'networkidle' }).catch(() => {});
   await page.evaluate(() => document.fonts.ready);
@@ -396,17 +463,28 @@ async function main() {
   const prev = existsSync(prevPath) ? JSON.parse(await fs.readFile(prevPath, 'utf8')) : { games: [] };
   const prevByRepo = Object.fromEntries(prev.games.map((g) => [g.repo, g]));
 
+  // source 2: ibgames.json in any public repo
+  const manifests = {};
+  let scanned = [];
+  try { scanned = await publicRepos(); } catch (e) { log(`repo scan failed (${e.message})`); }
+  await Promise.all(scanned.map(async (r) => {
+    const m = await readManifest(r.name, r.default_branch || 'HEAD');
+    if (m) manifests[r.name] = m;
+  }));
+  // seed repos may be private or not in the scan – still honour their ibgames.json if readable
+  for (const r of CONFIG.seed) if (!manifests[r] && !scanned.some((x) => x.name === r)) { const m = await readManifest(r); if (m) manifests[r] = m; }
+  // source 3: topic
   let tagged = [];
-  try { tagged = await topicRepos(); } catch (e) { log(`topic search failed (${e.message}) – using the seed list only`); }
-  const repos = [...new Set([...CONFIG.seed, ...tagged])].filter((r) => !CONFIG.exclude.includes(r));
-  log(`${repos.length} candidate repos (${tagged.length} with topic "${CONFIG.topic}")`);
+  try { tagged = await topicRepos(); } catch (e) { log(`topic search failed (${e.message})`); }
+  const repos = [...new Set([...CONFIG.seed, ...Object.keys(manifests), ...tagged])].filter((r) => !CONFIG.exclude.includes(r));
+  log(`${repos.length} candidate repos: ${CONFIG.seed.length} from config, ${Object.keys(manifests).length} with ibgames.json (of ${scanned.length} public repos scanned), ${tagged.length} with topic "${CONFIG.topic}"`);
 
   const games = [], skipped = ONLY ? (prev.skipped || []).filter((x) => x.repo !== ONLY) : [];
   for (const repo of repos) {
     if (ONLY && repo !== ONLY) { if (prevByRepo[repo]) games.push(prevByRepo[repo]); continue; }
     log(`- ${repo}`);
     let d;
-    try { d = await describe(repo); } catch (e) { d = { skip: `שגיאה: ${e.message.slice(0, 120)}` }; }
+    try { d = await describe(repo, manifests[repo], scanned.find((x) => x.name === repo)); } catch (e) { d = { skip: `שגיאה: ${e.message.slice(0, 120)}` }; }
     if (d.skip) { log(`   skipped: ${d.skip}`); skipped.push({ repo, reason: d.skip }); continue; }
     const g = d.game;
     const before = prevByRepo[repo];
@@ -417,16 +495,17 @@ async function main() {
     games.push(g);
   }
 
-  games.sort((a, b) => b.updated.localeCompare(a.updated));
+  const rank = { ready: 0, wip: 1, soon: 2 };
+  games.sort((a, b) => (rank[a.status] ?? 0) - (rank[b.status] ?? 0) || b.updated.localeCompare(a.updated));
   const removed = prev.games.filter((g) => !games.some((x) => x.repo === g.repo));
   for (const g of removed) await fs.rm(path.join(ROOT, g.image), { force: true });
 
   const listChanged = JSON.stringify(prev.games.map((g) => g.repo).sort()) !== JSON.stringify(games.map((g) => g.repo).sort());
-  const anyImage = games.some((g) => g.imageStamp !== prevByRepo[g.repo]?.imageStamp);
+  const anyImage = games.some((g) => g.imageStamp !== prevByRepo[g.repo]?.imageStamp || g.status !== prevByRepo[g.repo]?.status);
   if (FORCE || listChanged || anyImage || !existsSync(path.join(IMG_DIR, 'og.jpg'))) await makeOgCollage(games);
   if (FORCE || !existsSync(path.join(ROOT, 'favicon.svg'))) await makeIcons();
 
-  const out = { site: CONFIG.siteUrl, shortUrl: CONFIG.shortUrl, categories: CONFIG.categories, count: games.length, games, skipped };
+  const out = { site: CONFIG.siteUrl, categories: CONFIG.categories, statuses: STATUSES, count: games.length, games, skipped };
   await fs.writeFile(prevPath, JSON.stringify(out, null, 2) + '\n');
   log(`\n${games.length} games, ${skipped.length} skipped`);
   if (browser) await browser.close();

@@ -31,6 +31,12 @@ for (const vp of [{ width: 390, height: 844, name: 'mobile' }, { width: 1440, he
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('requestfailed', (r) => { if (!/fonts\.(googleapis|gstatic)/.test(r.url())) errors.push(`failed ${r.url()}`); });
+  // test-only: add one synthetic "soon" game so the not-clickable card is always exercised
+  await page.route('**/games.json', async (route) => {
+    const res = await route.fetch(); const j = await res.json();
+    if (!j.games.some((g) => g.status === 'soon')) j.games.push({ ...j.games[0], repo: '__soon_check', name: 'בדיקת בקרוב', status: 'soon', type: 'soon', url: null, platforms: [] });
+    await route.fulfill({ json: j });
+  });
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.waitForSelector('.card');
   // load lazy images: scroll through the page
@@ -71,6 +77,67 @@ for (const vp of [{ width: 390, height: 844, name: 'mobile' }, { width: 1440, he
   const n2 = await page.locator('.card').count();
   if (n2 < 1) problems.push(`${vp.name}: category chip shows nothing`);
   await page.click('.chip[data-cat="all"]'); await page.waitForTimeout(900);
+
+  // statuses: ribbons, clickability, sorting, status chips
+  const st = await page.evaluate(() => {
+    const out = { bad: [], counts: {}, order: [] };
+    for (const c of document.querySelectorAll('.card')) {
+      const s = ['ready', 'wip', 'soon'].find((x) => c.classList.contains('s-' + x));
+      out.counts[s] = (out.counts[s] || 0) + 1; out.order.push(s);
+      const name = c.querySelector('h2').textContent, rib = c.querySelector('.ribbon span'), img = c.querySelector('.thumb img');
+      const thumb = c.querySelector('.thumb').getBoundingClientRect();
+      if (s === 'ready' && rib) out.bad.push(`${name}: ready card has a ribbon`);
+      if (s !== 'ready') {
+        if (!rib) { out.bad.push(`${name}: no ribbon`); continue; }
+        const want = s === 'wip' ? 'בבנייה' : 'בקרוב';
+        if (rib.textContent.trim() !== want) out.bad.push(`${name}: ribbon says "${rib.textContent}"`);
+        const rr = rib.getBoundingClientRect(), cx = (rr.left + rr.right) / 2, cy = (rr.top + rr.bottom) / 2;
+        if (!(rr.width > 20 && cx > thumb.left && cx < thumb.left + thumb.width / 3 && cy > thumb.top && cy < thumb.top + thumb.height / 3)) out.bad.push(`${name}: ribbon not in the top-left corner`);
+        if (document.elementFromPoint(cx, cy)?.closest('.ribbon') == null && cy > 0 && cy < innerHeight) out.bad.push(`${name}: ribbon hidden under something`);
+      }
+      if (s === 'wip') {
+        if (c.tagName !== 'A' || !c.getAttribute('href')) out.bad.push(`${name}: wip card is not a link`);
+        if (Math.abs(parseFloat(getComputedStyle(img).opacity) - 0.85) > 0.02) out.bad.push(`${name}: wip image opacity ${getComputedStyle(img).opacity}`);
+      }
+      if (s === 'soon') {
+        if (c.tagName === 'A' || c.querySelector('a,.btn')) out.bad.push(`${name}: soon card is clickable`);
+        if (getComputedStyle(c).cursor !== 'default') out.bad.push(`${name}: soon cursor ${getComputedStyle(c).cursor}`);
+        if (!/grayscale/.test(getComputedStyle(img).filter)) out.bad.push(`${name}: soon image not grayscale`);
+      }
+      if (s === 'ready' && (c.tagName !== 'A' || !c.querySelector('.btn'))) out.bad.push(`${name}: ready card not clickable`);
+    }
+    const rank = { ready: 0, wip: 1, soon: 2 };
+    for (let i = 1; i < out.order.length; i++) if (rank[out.order[i]] < rank[out.order[i - 1]]) { out.bad.push('cards not sorted ready → wip → soon'); break; }
+    return out;
+  });
+  console.log(`   statuses: ${JSON.stringify(st.counts)}`);
+  st.bad.forEach((b) => problems.push(`${vp.name}: ${b}`));
+  for (const s of ['ready', 'wip', 'soon']) {
+    const chip = page.locator(`.chip[data-status="${s}"]`);
+    if (!(await chip.count())) { if (st.counts[s]) problems.push(`${vp.name}: chip ${s} missing`); continue; }
+    if (!st.counts[s]) problems.push(`${vp.name}: chip ${s} shown with 0 games`);
+    await chip.click(); await page.waitForTimeout(300);
+    const shown = await page.locator('.card').count(), right = await page.locator(`.card.s-${s}`).count();
+    if (shown !== st.counts[s] || right !== shown) problems.push(`${vp.name}: chip ${s} shows ${shown} cards (${right} with that status, expected ${st.counts[s]})`);
+  }
+  await page.click('.chip[data-status="all"]'); await page.waitForTimeout(300);
+  // a wip card opens a new tab; a soon card does nothing
+  const wip = page.locator('.card.s-wip').first();
+  if (await wip.count()) {
+    await wip.scrollIntoViewIfNeeded();
+    const pop = page.context().waitForEvent('page', { timeout: 8000 }).catch(() => null);
+    await wip.click(); const tab = await pop;
+    if (!tab) problems.push(`${vp.name}: clicking a wip card opened nothing`); else await tab.close();
+  }
+  const soon = page.locator('.card.s-soon').first();
+  if (await soon.count()) {
+    await soon.scrollIntoViewIfNeeded();
+    const url = page.url();
+    const pop = page.context().waitForEvent('page', { timeout: 2000 }).catch(() => null);
+    await soon.click(); const tab = await pop;
+    if (tab || page.url() !== url) problems.push(`${vp.name}: clicking a soon card navigated`);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
   if (shotsDir) {
     await fs.mkdir(shotsDir, { recursive: true });
     await page.screenshot({ path: path.join(shotsDir, `${vp.name}.png`), fullPage: vp.name === 'desktop' });
@@ -82,7 +149,7 @@ await browser.close();
 
 // every link on the page + every game link answers 200
 const games = JSON.parse(await fs.readFile(path.join(ROOT, 'games.json'), 'utf8')).games;
-const urls = new Set(['https://ib-fix.com', ...games.flatMap((g) => [g.url, g.repoUrl])]);
+const urls = new Set(['https://ib-fix.com', ...games.flatMap((g) => [g.url, g.repoUrl]).filter(Boolean)]);
 for (const u of urls) {
   let status = 0;
   for (let i = 0; i < 3 && status !== 200; i++) {
