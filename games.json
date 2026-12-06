@@ -32,8 +32,28 @@
       "repoUrl": "https://github.com/israelb014/merotz-wiki",
       "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.0",
       "image": "images/merotz-wiki.webp",
+      "updated": "2026-12-06",
+      "imageStamp": "2026-12-06T02:31:29Z"
+    },
+    {
+      "repo": "kfitsa-gdola",
+      "name": "קפיצה גדולה",
+      "desc": "פלטפורמר דו־ממדי בעברית: ארבעה עולמות, שלבי בונוס ושלושה בוסים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/kfitsa-gdola/play/",
+      "repoUrl": "https://github.com/israelb014/kfitsa-gdola",
+      "releaseUrl": "https://github.com/israelb014/kfitsa-gdola/releases/tag/v2.9.0",
+      "image": "images/kfitsa-gdola.webp",
       "updated": "2026-12-05",
-      "imageStamp": "2026-12-05T02:58:35Z"
+      "imageStamp": "2026-12-05T09:49:09Z"
     },
     {
       "repo": "mitbach-balagan",
@@ -93,26 +113,6 @@
       "image": "images/gan-mishakim.webp",
       "updated": "2026-11-23",
       "imageStamp": "2026-11-23T12:46:32Z"
-    },
-    {
-      "repo": "kfitsa-gdola",
-      "name": "קפיצה גדולה",
-      "desc": "פלטפורמר דו־ממדי בעברית: ארבעה עולמות, שלבי בונוס ושלושה בוסים",
-      "category": "פלטפורמה ופעולה",
-      "status": "ready",
-      "platforms": [
-        "browser",
-        "android",
-        "windows",
-        "linux"
-      ],
-      "type": "play",
-      "url": "https://israelb014.github.io/kfitsa-gdola/play/",
-      "repoUrl": "https://github.com/israelb014/kfitsa-gdola",
-      "releaseUrl": "https://github.com/israelb014/kfitsa-gdola/releases/tag/v2.9.0",
-      "image": "images/kfitsa-gdola.webp",
-      "updated": "2026-11-20",
-      "imageStamp": "2026-11-20T07:00:40Z"
     },
     {
       "repo": "pitzutz-gadol",
