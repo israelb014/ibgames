@@ -16,6 +16,26 @@
   "count": 17,
   "games": [
     {
+      "repo": "merotz-wiki",
+      "name": "מרוץ ויקי",
+      "desc": "מרוץ בין ערכים בוויקיפדיה העברית, רק דרך הקישורים שבתוך הערך",
+      "category": "חשיבה ומילים",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/merotz-wiki/",
+      "repoUrl": "https://github.com/israelb014/merotz-wiki",
+      "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.0",
+      "image": "images/merotz-wiki.webp",
+      "updated": "2026-12-10",
+      "imageStamp": "2026-12-10T09:52:02Z"
+    },
+    {
       "repo": "hatzava-hakatan",
       "name": "הצבא הקטן",
       "desc": "מגייסים חיילים ויוצאים למסע של 48 שלבים עד הקרב מול שר השדים",
@@ -34,26 +54,6 @@
       "image": "images/hatzava-hakatan.webp",
       "updated": "2026-12-09",
       "imageStamp": "2026-12-09T13:45:50Z"
-    },
-    {
-      "repo": "merotz-wiki",
-      "name": "מרוץ ויקי",
-      "desc": "מרוץ בין ערכים בוויקיפדיה העברית, רק דרך הקישורים שבתוך הערך",
-      "category": "חשיבה ומילים",
-      "status": "ready",
-      "platforms": [
-        "browser",
-        "android",
-        "windows",
-        "linux"
-      ],
-      "type": "play",
-      "url": "https://israelb014.github.io/merotz-wiki/",
-      "repoUrl": "https://github.com/israelb014/merotz-wiki",
-      "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.0",
-      "image": "images/merotz-wiki.webp",
-      "updated": "2026-12-09",
-      "imageStamp": "2026-12-09T05:58:39Z"
     },
     {
       "repo": "kfitsa-gdola",
