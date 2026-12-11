@@ -202,7 +202,10 @@
       "desc": "יורה חלל ארקייד: עשרה שלבים, שני בוסים, האנגר שדרוגים ומצב שני שחקנים",
       "category": "פלטפורמה ופעולה",
       "status": "ready",
-      "play": "https://israelb014.github.io/plishat-hatarnegolot/"
+      "play": "https://israelb014.github.io/plishat-hatarnegolot/",
+      "shot": {
+        "wait": 9000
+      }
     }
   }
 }
