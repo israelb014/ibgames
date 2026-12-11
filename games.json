@@ -13,7 +13,7 @@
     "wip",
     "soon"
   ],
-  "count": 17,
+  "count": 18,
   "games": [
     {
       "repo": "merotz-wiki",
@@ -32,8 +32,8 @@
       "repoUrl": "https://github.com/israelb014/merotz-wiki",
       "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.0",
       "image": "images/merotz-wiki.webp",
-      "updated": "2026-12-10",
-      "imageStamp": "2026-12-10T09:52:02Z"
+      "updated": "2026-12-11",
+      "imageStamp": "2026-12-11T11:00:06Z"
     },
     {
       "repo": "hatzava-hakatan",
@@ -182,10 +182,30 @@
       "type": "play",
       "url": "https://israelb014.github.io/sulam-milim/",
       "repoUrl": "https://github.com/israelb014/sulam-milim",
-      "releaseUrl": "https://github.com/israelb014/sulam-milim/releases/tag/v1.3.0",
+      "releaseUrl": "https://github.com/israelb014/sulam-milim/releases/tag/v1.4.0",
       "image": "images/sulam-milim.webp",
-      "updated": "2026-12-04",
-      "imageStamp": "2026-12-04T13:37:04Z"
+      "updated": "2026-12-11",
+      "imageStamp": "2026-12-11T11:44:44Z"
+    },
+    {
+      "repo": "ib-bubble",
+      "name": "IB Bubble",
+      "desc": "פוצצו את כל הבועות! משחק ארקייד לשחקן אחד או לשניים.",
+      "category": "חשיבה ומילים",
+      "status": "wip",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/ib-bubble/",
+      "repoUrl": "https://github.com/israelb014/ib-bubble",
+      "releaseUrl": "https://github.com/israelb014/ib-bubble/releases/tag/v1.1.1",
+      "image": "images/ib-bubble.webp",
+      "updated": "2026-12-11",
+      "imageStamp": "2026-12-11T00:37:53Z"
     },
     {
       "repo": "beit-hamischakim",
