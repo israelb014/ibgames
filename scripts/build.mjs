@@ -199,7 +199,7 @@ async function describe(repo, manifest, scannedInfo) {
   const status = STATUSES.includes(o.status) ? o.status : 'ready';
   const info = (await tryGh(`repos/${OWNER}/${repo}`)) || scannedInfo || null;
   const unusable = !info ? 'מאגר פרטי או לא קיים – אין קישור ציבורי' : info.private ? 'מאגר פרטי או לא קיים – אין קישור ציבורי'
-    : info.archived && !o.play ? 'מאגר בארכיון' : info.size === 0 ? 'מאגר ריק' : null;
+    : info.archived && !o.play ? 'מאגר בארכיון' : info.size === 0 && !o.play && !o.download ? 'מאגר ריק' : null;
   if (unusable) return status === 'soon' ? soonOnly(repo, o, info) : { skip: unusable };
 
   const readmeRes = await tryGh(`repos/${OWNER}/${repo}/readme`);
