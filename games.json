@@ -16,6 +16,26 @@
   "count": 18,
   "games": [
     {
+      "repo": "plishat-hatarnegolot",
+      "name": "פלישת התרנגולות",
+      "desc": "יורה חלל ארקייד: עשרה שלבים, שני בוסים, האנגר שדרוגים ומצב שני שחקנים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/plishat-hatarnegolot/",
+      "repoUrl": "https://github.com/israelb014/plishat-hatarnegolot",
+      "releaseUrl": "https://github.com/israelb014/plishat-hatarnegolot/releases/tag/v1.0.0",
+      "image": "images/plishat-hatarnegolot.webp",
+      "updated": "2026-12-11",
+      "imageStamp": "2026-12-11T19:17:59Z"
+    },
+    {
       "repo": "merotz-wiki",
       "name": "מרוץ ויקי",
       "desc": "מרוץ בין ערכים בוויקיפדיה העברית, רק דרך הקישורים שבתוך הערך",

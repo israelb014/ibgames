@@ -41,7 +41,8 @@
     "carlogogame",
     "ib-of-two",
     "ramon40",
-    "flappy"
+    "flappy",
+    "plishat-hatarnegolot"
   ],
   "exclude": [
     "ibgames"
@@ -195,6 +196,13 @@
       "desc": "מרוץ אופנועים על כבישי ישראל: מכתש רמון, ים המלח והעלייה לירושלים",
       "category": "פלטפורמה ופעולה",
       "status": "wip"
+    },
+    "plishat-hatarnegolot": {
+      "name": "פלישת התרנגולות",
+      "desc": "יורה חלל ארקייד: עשרה שלבים, שני בוסים, האנגר שדרוגים ומצב שני שחקנים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "play": "https://israelb014.github.io/plishat-hatarnegolot/"
     }
   }
 }
