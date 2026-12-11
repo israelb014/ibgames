@@ -13,7 +13,7 @@
     "wip",
     "soon"
   ],
-  "count": 18,
+  "count": 19,
   "games": [
     {
       "repo": "hatzava-hakatan",
@@ -30,10 +30,10 @@
       "type": "play",
       "url": "https://israelb014.github.io/hatzava-hakatan/",
       "repoUrl": "https://github.com/israelb014/hatzava-hakatan",
-      "releaseUrl": "https://github.com/israelb014/hatzava-hakatan/releases/tag/v1.1.0",
+      "releaseUrl": "https://github.com/israelb014/hatzava-hakatan/releases/tag/v1.2.0",
       "image": "images/hatzava-hakatan.webp",
       "updated": "2026-12-11",
-      "imageStamp": "2026-12-11T19:19:42Z"
+      "imageStamp": "2026-12-11T19:21:12Z"
     },
     {
       "repo": "merotz-wiki",
@@ -54,6 +54,26 @@
       "image": "images/merotz-wiki.webp",
       "updated": "2026-12-11",
       "imageStamp": "2026-12-11T11:00:06Z"
+    },
+    {
+      "repo": "plishat-hatarnegolot",
+      "name": "פלישת התרנגולות",
+      "desc": "יורה חלל ארקייד: עשרה שלבים, שני בוסים, האנגר שדרוגים ומצב שני שחקנים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/plishat-hatarnegolot/",
+      "repoUrl": "https://github.com/israelb014/plishat-hatarnegolot",
+      "releaseUrl": "https://github.com/israelb014/plishat-hatarnegolot/releases/tag/v1.0.0",
+      "image": "images/plishat-hatarnegolot.webp",
+      "updated": "2026-12-11",
+      "imageStamp": "2026-12-11T19:17:59Z"
     },
     {
       "repo": "kfitsa-gdola",
@@ -365,10 +385,6 @@
     {
       "repo": "flappy",
       "reason": "אין אתר משחק ואין גרסה להורדה"
-    },
-    {
-      "repo": "plishat-hatarnegolot",
-      "reason": "מאגר ריק"
     }
   ]
 }
