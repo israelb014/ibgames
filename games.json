@@ -1,0 +1,474 @@
+{
+  "site": "https://israelb014.github.io/ibgames/",
+  "categories": [
+    "פלטפורמה ופעולה",
+    "משחקי ילדים",
+    "חשיבה ומילים",
+    "משחקים עם חברים",
+    "סימולציה",
+    "קלפים ולוח"
+  ],
+  "statuses": [
+    "ready",
+    "wip",
+    "soon"
+  ],
+  "count": 24,
+  "games": [
+    {
+      "repo": "kfitsa-gdola",
+      "name": "קפיצה גדולה",
+      "desc": "פלטפורמר דו־ממדי בעברית: ארבעה עולמות, שלבי בונוס ושלושה בוסים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/kfitsa-gdola/play/",
+      "repoUrl": "https://github.com/israelb014/kfitsa-gdola",
+      "releaseUrl": "https://github.com/israelb014/kfitsa-gdola/releases/tag/v2.10.0",
+      "image": "images/kfitsa-gdola.webp",
+      "updated": "2026-12-12",
+      "imageStamp": "2026-12-12T10:44:08Z"
+    },
+    {
+      "repo": "mitbach-balagan",
+      "name": "מטבח בלגן",
+      "desc": "בישול שיתופי לכל המשפחה מול הטלוויזיה, והטלפונים הם השלטים",
+      "category": "משחקים עם חברים",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/mitbach-balagan/",
+      "repoUrl": "https://github.com/israelb014/mitbach-balagan",
+      "releaseUrl": "https://github.com/israelb014/mitbach-balagan/releases/tag/v1.1.13",
+      "image": "images/mitbach-balagan.webp",
+      "updated": "2026-12-12",
+      "imageStamp": "2026-12-12T09:21:02Z"
+    },
+    {
+      "repo": "merotz-wiki",
+      "name": "מרוץ ויקי",
+      "desc": "מרוץ בין ערכים בוויקיפדיה העברית, רק דרך הקישורים שבתוך הערך",
+      "category": "חשיבה ומילים",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/merotz-wiki/",
+      "repoUrl": "https://github.com/israelb014/merotz-wiki",
+      "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.0",
+      "image": "images/merotz-wiki.webp",
+      "updated": "2026-12-12",
+      "imageStamp": "2026-12-12T11:18:54Z"
+    },
+    {
+      "repo": "hatzava-hakatan",
+      "name": "הצבא הקטן",
+      "desc": "מגייסים חיילים ויוצאים למסע של 48 שלבים עד הקרב מול שר השדים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/hatzava-hakatan/",
+      "repoUrl": "https://github.com/israelb014/hatzava-hakatan",
+      "releaseUrl": "https://github.com/israelb014/hatzava-hakatan/releases/tag/v1.2.0",
+      "image": "images/hatzava-hakatan.webp",
+      "updated": "2026-12-11",
+      "imageStamp": "2026-12-11T19:21:12Z"
+    },
+    {
+      "repo": "plishat-hatarnegolot",
+      "name": "פלישת התרנגולות",
+      "desc": "יורה חלל ארקייד: עשרה שלבים, שני בוסים, האנגר שדרוגים ומצב שני שחקנים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/plishat-hatarnegolot/",
+      "repoUrl": "https://github.com/israelb014/plishat-hatarnegolot",
+      "releaseUrl": "https://github.com/israelb014/plishat-hatarnegolot/releases/tag/v1.0.0",
+      "image": "images/plishat-hatarnegolot.webp",
+      "updated": "2026-12-11",
+      "imageStamp": "2026-12-11T19:17:59Z"
+    },
+    {
+      "repo": "gan-mishakim",
+      "name": "גן משחקים",
+      "desc": "משחקים לימודיים לילדים: חשבון, אותיות, אנגלית, שעון וציור",
+      "category": "משחקי ילדים",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/gan-mishakim/",
+      "repoUrl": "https://github.com/israelb014/gan-mishakim",
+      "releaseUrl": "https://github.com/israelb014/gan-mishakim/releases/tag/v1.1.0",
+      "image": "images/gan-mishakim.webp",
+      "updated": "2026-11-23",
+      "imageStamp": "2026-11-23T12:46:32Z"
+    },
+    {
+      "repo": "pitzutz-gadol",
+      "name": "פיצוץ גדול",
+      "desc": "מבוך ורימונים: ארבעה עולמות, ארבעה בוסים ומצב קרב נגד בוטים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "download",
+      "url": "https://israelb014.github.io/pitzutz-gadol/",
+      "repoUrl": "https://github.com/israelb014/pitzutz-gadol",
+      "releaseUrl": "https://github.com/israelb014/pitzutz-gadol/releases/tag/v1.0.0",
+      "image": "images/pitzutz-gadol.webp",
+      "updated": "2026-11-06",
+      "imageStamp": "2026-11-06T09:46:24Z"
+    },
+    {
+      "repo": "mishmeret-layla",
+      "name": "משמרת לילה",
+      "desc": "משחק יריות על מסילה בתלת־ממד, ישר בדפדפן",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "browser"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/mishmeret-layla/",
+      "repoUrl": "https://github.com/israelb014/mishmeret-layla",
+      "releaseUrl": null,
+      "image": "images/mishmeret-layla.webp",
+      "updated": "2026-11-02",
+      "imageStamp": "2026-11-02T00:38:48Z"
+    },
+    {
+      "repo": "slideAclaude",
+      "name": "סלייד־א־לאמה",
+      "desc": "דו־קרב התאמות על לוח 5×5, בהשראת משחק הלאמות מ־ICQ",
+      "category": "קלפים ולוח",
+      "status": "ready",
+      "platforms": [
+        "browser"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/slideAclaude/",
+      "repoUrl": "https://github.com/israelb014/slideAclaude",
+      "releaseUrl": null,
+      "image": "images/slideAclaude.webp",
+      "updated": "2026-08-24",
+      "imageStamp": "2026-08-24T04:21:13Z"
+    },
+    {
+      "repo": "technai-konen",
+      "name": "טכנאי כונן",
+      "desc": "משמרת כוננות IT: ממיינים התראות ניטור לפני שהטיימר נגמר – לטפל עכשיו, לתזמן לבוקר או לסגור",
+      "category": "סימולציה",
+      "status": "ready",
+      "platforms": [
+        "browser"
+      ],
+      "type": "play",
+      "url": "https://technai-konen.web.app/",
+      "repoUrl": null,
+      "releaseUrl": null,
+      "image": "images/technai-konen.webp",
+      "updated": "2026-07-28",
+      "imageStamp": "site:8e85c24dfab2"
+    },
+    {
+      "repo": "angry-tech",
+      "name": "טכנאי זועם",
+      "desc": "פאזל פיזיקה: יורים כלי עבודה בקלע על מחשבים עצבניים, 36 תקלות בשלושה אזורים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "browser"
+      ],
+      "type": "play",
+      "url": "https://angry-tech-ac1373.web.app/",
+      "repoUrl": null,
+      "releaseUrl": null,
+      "image": "images/angry-tech.webp",
+      "updated": "2026-07-24",
+      "imageStamp": "site:14a56a9d3dba"
+    },
+    {
+      "repo": "kerav-tolaim",
+      "name": "קרב תולעים",
+      "desc": "משחק ארטילריה בתורות: שטח שנהרס, 12 כלי נשק, מחשב חכם, אתגרים ועד 4 קבוצות על מסך אחד",
+      "category": "משחקים עם חברים",
+      "status": "wip",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/kerav-tolaim/",
+      "repoUrl": "https://github.com/israelb014/kerav-tolaim",
+      "releaseUrl": "https://github.com/israelb014/kerav-tolaim/releases/tag/v1.0.0",
+      "image": "images/kerav-tolaim.webp",
+      "updated": "2026-12-12",
+      "imageStamp": "2026-12-12T16:31:59Z"
+    },
+    {
+      "repo": "sulam-milim",
+      "name": "סולם מילים",
+      "desc": "מחליפים אות אחת בכל צעד ומטפסים ממילה למילה עד המטרה",
+      "category": "חשיבה ומילים",
+      "status": "wip",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/sulam-milim/",
+      "repoUrl": "https://github.com/israelb014/sulam-milim",
+      "releaseUrl": "https://github.com/israelb014/sulam-milim/releases/tag/v1.4.0",
+      "image": "images/sulam-milim.webp",
+      "updated": "2026-12-11",
+      "imageStamp": "2026-12-11T11:44:44Z"
+    },
+    {
+      "repo": "ib-bubble",
+      "name": "IB Bubble",
+      "desc": "פוצצו את כל הבועות! משחק ארקייד לשחקן אחד או לשניים.",
+      "category": "חשיבה ומילים",
+      "status": "wip",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/ib-bubble/",
+      "repoUrl": "https://github.com/israelb014/ib-bubble",
+      "releaseUrl": "https://github.com/israelb014/ib-bubble/releases/tag/v1.2.0",
+      "image": "images/ib-bubble.webp",
+      "updated": "2026-12-11",
+      "imageStamp": "2026-12-11T22:35:29Z"
+    },
+    {
+      "repo": "beit-hamischakim",
+      "name": "בית המשחקים",
+      "desc": "משחקי משפחה לטלוויזיה ולדפדפן, עד ארבעה שחקנים וכפתור אחד לכל אחד",
+      "category": "משחקים עם חברים",
+      "status": "wip",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/beit-hamischakim/",
+      "repoUrl": "https://github.com/israelb014/beit-hamischakim",
+      "releaseUrl": "https://github.com/israelb014/beit-hamischakim/releases/tag/v1.0.0",
+      "image": "images/beit-hamischakim.webp",
+      "updated": "2026-12-04",
+      "imageStamp": "2026-12-04T17:01:15Z"
+    },
+    {
+      "repo": "hamaabada",
+      "name": "המעבדה",
+      "desc": "סימולטור מעבדת תיקונים: מחשבים, ניידים, קונסולות וטלפונים",
+      "category": "סימולציה",
+      "status": "wip",
+      "platforms": [
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "download",
+      "url": "https://israelb014.github.io/hamaabada/",
+      "repoUrl": "https://github.com/israelb014/hamaabada",
+      "releaseUrl": "https://github.com/israelb014/hamaabada/releases/tag/v1.2.0",
+      "image": "images/hamaabada.webp",
+      "updated": "2026-11-30",
+      "imageStamp": "2026-11-30T18:48:48Z"
+    },
+    {
+      "repo": "ib-of-two",
+      "name": "IB of Two",
+      "desc": "משחק יריות בגוף שלישי לשני שכירי חרב, בשיתוף פעולה",
+      "category": "משחקים עם חברים",
+      "status": "wip",
+      "platforms": [
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "download",
+      "url": "https://israelb014.github.io/ib-of-two/",
+      "repoUrl": "https://github.com/israelb014/ib-of-two",
+      "releaseUrl": "https://github.com/israelb014/ib-of-two/releases/tag/v1.2.0",
+      "image": "images/ib-of-two.webp",
+      "updated": "2026-11-29",
+      "imageStamp": "2026-11-29T17:00:02Z"
+    },
+    {
+      "repo": "alufei-hashelet",
+      "name": "אלופי השלט",
+      "desc": "משחק אנדרואיד שמלמד ילדים ללכת, לנהוג ולכוון עם שלט DualSense",
+      "category": "משחקי ילדים",
+      "status": "wip",
+      "platforms": [
+        "android"
+      ],
+      "type": "download",
+      "url": "https://israelb014.github.io/alufei-hashelet/",
+      "repoUrl": "https://github.com/israelb014/alufei-hashelet",
+      "releaseUrl": "https://github.com/israelb014/alufei-hashelet/releases/tag/v2.0.1",
+      "image": "images/alufei-hashelet.webp",
+      "updated": "2026-11-28",
+      "imageStamp": "2026-11-28T12:02:27Z"
+    },
+    {
+      "repo": "hamoshav",
+      "name": "המושב",
+      "desc": "משחק חווה איזומטרי: שותלים, משקים, קוצרים ומוכרים בשוק",
+      "category": "סימולציה",
+      "status": "wip",
+      "platforms": [
+        "browser"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/hamoshav/",
+      "repoUrl": "https://github.com/israelb014/hamoshav",
+      "releaseUrl": null,
+      "image": "images/hamoshav.webp",
+      "updated": "2026-11-22",
+      "imageStamp": "2026-11-22T11:27:58Z"
+    },
+    {
+      "repo": "mishmeret-layla-pc",
+      "name": "משמרת לילה – מהדורת PC",
+      "desc": "משחק יריות ארקייד על מסילה, בגרסה מלאה למחשב",
+      "category": "פלטפורמה ופעולה",
+      "status": "wip",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "type": "download",
+      "url": "https://israelb014.github.io/mishmeret-layla-pc/",
+      "repoUrl": "https://github.com/israelb014/mishmeret-layla-pc",
+      "releaseUrl": "https://github.com/israelb014/mishmeret-layla-pc/releases/tag/v1.0.3",
+      "image": "images/mishmeret-layla-pc.webp",
+      "updated": "2026-11-03",
+      "imageStamp": "2026-11-03T15:39:52Z"
+    },
+    {
+      "repo": "ramon40",
+      "name": "רמון 40",
+      "desc": "מרוץ אופנועים על כבישי ישראל: מכתש רמון, ים המלח והעלייה לירושלים",
+      "category": "פלטפורמה ופעולה",
+      "status": "wip",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "type": "download",
+      "url": "https://github.com/israelb014/ramon40/releases/tag/v1.0.0",
+      "repoUrl": "https://github.com/israelb014/ramon40",
+      "releaseUrl": "https://github.com/israelb014/ramon40/releases/tag/v1.0.0",
+      "image": "images/ramon40.webp",
+      "updated": "2026-09-28",
+      "imageStamp": "2026-09-28T22:04:56Z"
+    },
+    {
+      "repo": "dorak",
+      "name": "דוראק",
+      "desc": "משחק הקלפים הרוסי הקלאסי, אחד על אחד מול המחשב",
+      "category": "קלפים ולוח",
+      "status": "wip",
+      "platforms": [
+        "browser"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/dorak/",
+      "repoUrl": "https://github.com/israelb014/dorak",
+      "releaseUrl": null,
+      "image": "images/dorak.webp",
+      "updated": "2026-09-15",
+      "imageStamp": "2026-09-15T08:31:07Z"
+    },
+    {
+      "repo": "tech-ninja",
+      "name": "טכנאי נינג'ה",
+      "desc": "עוד משחק בסדרת הטכנאי – הגרסה לדפדפן עוד לא עלתה לאתר",
+      "category": "פלטפורמה ופעולה",
+      "status": "soon",
+      "platforms": [],
+      "type": "soon",
+      "url": null,
+      "repoUrl": null,
+      "releaseUrl": null,
+      "image": "images/tech-ninja.webp",
+      "updated": "2026-12-12",
+      "imageStamp": "soon"
+    },
+    {
+      "repo": "super-technai",
+      "name": "סופר טכנאי",
+      "desc": "עוד משחק בסדרת הטכנאי – הגרסה לדפדפן עוד לא עלתה לאתר",
+      "category": "פלטפורמה ופעולה",
+      "status": "soon",
+      "platforms": [],
+      "type": "soon",
+      "url": null,
+      "repoUrl": null,
+      "releaseUrl": null,
+      "image": "images/super-technai.webp",
+      "updated": "2026-12-12",
+      "imageStamp": "soon"
+    }
+  ],
+  "skipped": [
+    {
+      "repo": "alias",
+      "reason": "מאגר ריק"
+    },
+    {
+      "repo": "carlogogame",
+      "reason": "מאגר פרטי או לא קיים – אין קישור ציבורי"
+    },
+    {
+      "repo": "flappy",
+      "reason": "אין אתר משחק ואין גרסה להורדה"
+    }
+  ]
+}
