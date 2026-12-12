@@ -46,7 +46,8 @@
     "angry-tech",
     "tech-ninja",
     "super-technai",
-    "technai-konen"
+    "technai-konen",
+    "kfitsa-gdola-3d"
   ],
   "exclude": [
     "ibgames"
@@ -259,6 +260,59 @@
         ],
         "afterWait": 6000
       }
+    },
+    "flappy": {
+      "name": "פלאפי",
+      "desc": "ציפור קטנה, צינורות ירוקים ולחיצה אחת: עפים כמה שיותר רחוק בלי להתנגש",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "play": "https://israelb014.github.io/flappy/",
+      "shot": {
+        "clicks": [
+          {
+            "taps": [
+              640,
+              360
+            ],
+            "every": 330,
+            "for": 3500
+          }
+        ],
+        "afterWait": 0
+      }
+    },
+    "carlogogame": {
+      "name": "אשף הרכבים",
+      "desc": "חידון סמלי רכבים: 387 מותגים ב־39 עולמות, אתגר יומי ומצב מומחה",
+      "category": "חשיבה ומילים",
+      "status": "ready",
+      "standalone": true,
+      "play": "https://carlogogame.netlify.app/",
+      "shot": {
+        "clicks": [
+          "text=אסוף",
+          [
+            837,
+            515
+          ],
+          [
+            721,
+            350
+          ]
+        ],
+        "afterWait": 3000
+      },
+      "updated": "2026-08-04"
+    },
+    "kfitsa-gdola-3d": {
+      "name": "קפיצה גדולה 3D",
+      "desc": "צוקי ציקי חוזר בפלטפורמר 2.5D: עולם ראשון עם מטבעות מיוחדים, חדרים סודיים ופרח קסם",
+      "category": "פלטפורמה ופעולה",
+      "status": "wip",
+      "play": "https://israelb014.github.io/kfitsa-gdola-3d/play/",
+      "download": "https://israelb014.github.io/kfitsa-gdola-3d/",
+      "art": "https://israelb014.github.io/kfitsa-gdola-3d/img/v2_w1l1.jpg",
+      "preferArt": true
     }
   }
 }

@@ -13,7 +13,7 @@
     "wip",
     "soon"
   ],
-  "count": 24,
+  "count": 27,
   "games": [
     {
       "repo": "kfitsa-gdola",
@@ -188,6 +188,40 @@
       "imageStamp": "2026-08-24T04:21:13Z"
     },
     {
+      "repo": "flappy",
+      "name": "פלאפי",
+      "desc": "ציפור קטנה, צינורות ירוקים ולחיצה אחת: עפים כמה שיותר רחוק בלי להתנגש",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "browser"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/flappy/",
+      "repoUrl": "https://github.com/israelb014/flappy",
+      "releaseUrl": null,
+      "image": "images/flappy.webp",
+      "updated": "2026-08-06",
+      "imageStamp": "2026-08-06T11:27:51Z"
+    },
+    {
+      "repo": "carlogogame",
+      "name": "אשף הרכבים",
+      "desc": "חידון סמלי רכבים: 387 מותגים ב־39 עולמות, אתגר יומי ומצב מומחה",
+      "category": "חשיבה ומילים",
+      "status": "ready",
+      "platforms": [
+        "browser"
+      ],
+      "type": "play",
+      "url": "https://carlogogame.netlify.app/",
+      "repoUrl": null,
+      "releaseUrl": null,
+      "image": "images/carlogogame.webp",
+      "updated": "2026-08-04",
+      "imageStamp": "site:a7d9c647c59c"
+    },
+    {
       "repo": "technai-konen",
       "name": "טכנאי כונן",
       "desc": "משמרת כוננות IT: ממיינים התראות ניטור לפני שהטיימר נגמר – לטפל עכשיו, לתזמן לבוקר או לסגור",
@@ -280,6 +314,26 @@
       "image": "images/ib-bubble.webp",
       "updated": "2026-12-11",
       "imageStamp": "2026-12-11T22:35:29Z"
+    },
+    {
+      "repo": "kfitsa-gdola-3d",
+      "name": "קפיצה גדולה 3D",
+      "desc": "צוקי ציקי חוזר בפלטפורמר 2.5D: עולם ראשון עם מטבעות מיוחדים, חדרים סודיים ופרח קסם",
+      "category": "פלטפורמה ופעולה",
+      "status": "wip",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/kfitsa-gdola-3d/play/",
+      "repoUrl": "https://github.com/israelb014/kfitsa-gdola-3d",
+      "releaseUrl": "https://github.com/israelb014/kfitsa-gdola-3d/releases/tag/v0.2.0",
+      "image": "images/kfitsa-gdola-3d.webp",
+      "updated": "2026-12-05",
+      "imageStamp": "2026-12-05T17:12:05Z"
     },
     {
       "repo": "beit-hamischakim",
@@ -461,14 +515,6 @@
     {
       "repo": "alias",
       "reason": "מאגר ריק"
-    },
-    {
-      "repo": "carlogogame",
-      "reason": "מאגר פרטי או לא קיים – אין קישור ציבורי"
-    },
-    {
-      "repo": "flappy",
-      "reason": "אין אתר משחק ואין גרסה להורדה"
     }
   ]
 }

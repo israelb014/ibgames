@@ -328,6 +328,12 @@ async function screenshot(url, o = {}) {
     await page.waitForSelector('canvas, #app *, #root *, main, button', { timeout: 10000 }).catch(() => {});
     await page.waitForTimeout(o.wait ?? 3500);
     for (const step of o.clicks || []) {
+      // {"taps":[x,y],"every":ms,"for":ms}: keep tapping (flappy-style games), no pause afterwards
+      if (step && typeof step === 'object' && !Array.isArray(step) && step.taps) {
+        const end = Date.now() + (step.for || 3000);
+        while (Date.now() < end) { await page.mouse.click(step.taps[0], step.taps[1]); await page.waitForTimeout(step.every || 350); }
+        continue;
+      }
       if (typeof step === 'string' && step.startsWith('key:')) await page.keyboard.press(step.slice(4));
       else if (typeof step === 'string') await page.click(step, { timeout: 4000 }).catch(() => {});
       else await page.mouse.click(step[0], step[1]);
@@ -414,7 +420,8 @@ async function makeImage(d) {
   const g = d.game;
   const out = path.join(ROOT, g.image);
   let buf = null, how = '';
-  if (g.type === 'play') {
+  // preferArt: the game publishes its own gameplay capture (e.g. a WebGL build that needs a real GPU)
+  if (g.type === 'play' && !d.override.preferArt) {
     try {
       const shot = await screenshot(g.url, d.override.shot || {});
       if (!(await isBlank(shot))) { buf = await sharp(shot).resize(W, H, { fit: 'cover' }).png().toBuffer(); how = 'screenshot'; }

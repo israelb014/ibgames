@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Checks the built site with Playwright: 390px and 1440px viewports, no horizontal overflow,
-// no overlapping elements inside cards, every image loads, every link answers 200.
+// Checks the built site with Playwright at 390px and 1440px: store-style category rows (order, RTL start,
+// sideways scroll + snap, peek, arrows), card parts, popup, search grid, "הכל" view + Back, status ribbons,
+// page height on a phone, every image loads, every game link answers 200.
 // Usage: node scripts/verify.mjs [siteUrl] [--shots dir]   (default: serves the repo folder locally)
 import http from 'node:http';
 import fs from 'node:fs/promises';
@@ -25,9 +26,12 @@ if (!base) {
 }
 
 const problems = [];
+const CONFIG_CATS = JSON.parse(await fs.readFile(path.join(ROOT, 'games.config.json'), 'utf8')).categories;
 const browser = await chromium.launch();
-for (const vp of [{ width: 390, height: 844, name: 'mobile' }, { width: 1440, height: 900, name: 'desktop' }]) {
-  const page = await browser.newPage({ viewport: vp, deviceScaleFactor: 1 });
+for (const vp of [{ width: 390, height: 844, name: 'mobile', touch: true }, { width: 1440, height: 900, name: 'desktop', touch: false }]) {
+  const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1, hasTouch: vp.touch, isMobile: vp.touch });
+  const page = await ctx.newPage();
+  const P = (m) => problems.push(`${vp.name}: ${m}`);
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('requestfailed', (r) => { if (!/fonts\.(googleapis|gstatic)/.test(r.url())) errors.push(`failed ${r.url()}`); });
@@ -38,112 +42,215 @@ for (const vp of [{ width: 390, height: 844, name: 'mobile' }, { width: 1440, he
     await route.fulfill({ json: j });
   });
   await page.goto(base, { waitUntil: 'networkidle' });
-  await page.waitForSelector('.card');
-  // load lazy images: scroll through the page
-  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); });
-  await page.waitForTimeout(1500);
-  const r = await page.evaluate(() => {
-    const out = { overflow: document.documentElement.scrollWidth > window.innerWidth + 1, broken: [], overlaps: [], cards: 0 };
-    const cards = [...document.querySelectorAll('.card')];
-    out.cards = cards.length;
-    for (const img of document.querySelectorAll('img')) if (!img.complete || img.naturalWidth === 0) out.broken.push(img.getAttribute('src'));
-    const hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
-    for (const c of cards) {
-      const parts = ['.thumb', 'h2', 'p', '.plats', '.btn'].map((s) => [s, c.querySelector(s)?.getBoundingClientRect()]);
-      for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) {
-        if (parts[i][1] && parts[j][1] && hit(parts[i][1], parts[j][1])) out.overlaps.push(`${c.querySelector('h2').textContent}: ${parts[i][0]} × ${parts[j][0]}`);
-      }
-      const rc = c.getBoundingClientRect();
-      if (rc.right > window.innerWidth + 1 || rc.left < -1) out.overlaps.push(`${c.querySelector('h2').textContent}: card outside viewport`);
-    }
-    for (let i = 0; i < cards.length; i++) for (let j = i + 1; j < cards.length; j++) {
-      if (hit(cards[i].getBoundingClientRect(), cards[j].getBoundingClientRect())) out.overlaps.push(`cards ${i} × ${j}`);
-    }
-    // header pieces
-    const logo = document.querySelector('.logo').getBoundingClientRect(), search = document.querySelector('.search').getBoundingClientRect();
-    if (hit(logo, search)) out.overlaps.push('header: logo × search');
-    return out;
-  });
-  console.log(`${vp.name} ${vp.width}px: ${r.cards} cards, overflow=${r.overflow}, broken images=${r.broken.length}, overlaps=${r.overlaps.length}, js errors=${errors.length}`);
-  if (r.overflow) problems.push(`${vp.name}: horizontal overflow`);
-  r.broken.forEach((b) => problems.push(`${vp.name}: image not loaded ${b}`));
-  r.overlaps.forEach((o) => problems.push(`${vp.name}: overlap ${o}`));
-  errors.forEach((e) => problems.push(`${vp.name}: ${e}`));
-  // search + chips work
-  await page.fill('#q', 'דוראק'); await page.waitForTimeout(200);
-  const n1 = await page.locator('.card').count();
-  if (n1 !== 1) problems.push(`${vp.name}: search "דוראק" shows ${n1} cards`);
-  await page.fill('#q', ''); await page.click('.chip[data-cat="קלפים ולוח"]'); await page.waitForTimeout(200);
-  const n2 = await page.locator('.card').count();
-  if (n2 < 1) problems.push(`${vp.name}: category chip shows nothing`);
-  await page.click('.chip[data-cat="all"]'); await page.waitForTimeout(900);
+  await page.waitForSelector('.row .card');
+  const games = await page.evaluate(() => fetch('games.json').then((r) => r.json()).then((j) => j.games));
 
-  // statuses: ribbons, clickability, sorting, status chips
+  // load every lazy image: scroll the page and each row to its end
+  await page.evaluate(async () => {
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    for (let y = 0; y < document.body.scrollHeight; y += 300) { window.scrollTo(0, y); await sleep(50); }
+    for (const t of document.querySelectorAll('.track')) { t.scrollIntoView({ block: 'center' }); for (let x = 0; x <= t.scrollWidth; x += 250) { t.scrollLeft = -x; await sleep(40); } t.scrollLeft = 0; }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(1500);
+
+  const r = await page.evaluate(({ CATS }) => {
+    const out = { overflow: document.documentElement.scrollWidth > window.innerWidth + 1, broken: [], bad: [], rows: [], height: document.documentElement.scrollHeight };
+    for (const img of document.querySelectorAll('#rows img')) if (!img.complete || img.naturalWidth === 0) out.broken.push(img.getAttribute('src'));
+    const hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+    for (const row of document.querySelectorAll('.row')) {
+      const title = row.querySelector('h2').textContent.replace(/\d+$/, '').trim();
+      const n = +row.querySelector('h2 .n').textContent;
+      const track = row.querySelector('.track'), cards = [...track.querySelectorAll('.card')];
+      out.rows.push(title);
+      if (cards.length !== n) out.bad.push(`row ${title}: count says ${n}, shows ${cards.length}`);
+      if (!row.querySelector('.all')) out.bad.push(`row ${title}: no "הכל" link`);
+      const head = row.querySelector('h2').getBoundingClientRect(), all = row.querySelector('.all').getBoundingClientRect();
+      if (!(head.left > all.right)) out.bad.push(`row ${title}: title is not right of "הכל"`);
+      const cs = getComputedStyle(track);
+      if (!/x/.test(cs.scrollSnapType) || cs.overflowX !== 'auto') out.bad.push(`row ${title}: track not a snapping horizontal scroller`);
+      if (cards[0] && getComputedStyle(cards[0]).scrollSnapAlign.indexOf('start') < 0) out.bad.push(`row ${title}: cards do not snap`);
+      if (track.offsetHeight - track.clientHeight > 0 && getComputedStyle(track).scrollbarWidth !== 'none') out.bad.push(`row ${title}: scrollbar visible`);
+      // RTL: the first card sits at the right edge of the row
+      const tr = track.getBoundingClientRect(), c0 = cards[0].getBoundingClientRect();
+      if (Math.abs((tr.right - parseFloat(cs.paddingRight)) - c0.right) > 2) out.bad.push(`row ${title}: first card not at the right edge`);
+      // peek: when the row overflows, a card is cut by the row's left edge
+      if (track.scrollWidth > track.clientWidth + 2 && !cards.some((c) => { const b = c.getBoundingClientRect(); return b.left < tr.left && b.right > tr.left + 8; }))
+        out.bad.push(`row ${title}: next card does not peek in`);
+      for (const c of cards) {
+        const name = c.querySelector('.name');
+        if (c.querySelector('p')) out.bad.push(`${name.textContent}: card shows a description`);
+        if (getComputedStyle(name).textOverflow !== 'ellipsis' || getComputedStyle(name).whiteSpace !== 'nowrap') out.bad.push(`${name.textContent}: name is not one line with ellipsis`);
+        const parts = ['.thumb', '.name', '.meta'].map((s) => [s, c.querySelector(s)?.getBoundingClientRect()]);
+        if (parts.some((p) => !p[1])) { out.bad.push(`${name.textContent}: card is missing a part`); continue; }
+        for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) if (hit(parts[i][1], parts[j][1])) out.bad.push(`${name.textContent}: ${parts[i][0]} × ${parts[j][0]}`);
+        const th = parts[0][1];
+        if (Math.abs(th.width / th.height - 16 / 9) > 0.03) out.bad.push(`${name.textContent}: image not 16:9`);
+      }
+      for (let i = 1; i < cards.length; i++) if (hit(cards[i - 1].getBoundingClientRect(), cards[i].getBoundingClientRect())) out.bad.push(`row ${title}: cards ${i - 1} × ${i} overlap`);
+      out.cardW = out.cardW || cards[0].getBoundingClientRect().width;
+    }
+    const logo = document.querySelector('.logo').getBoundingClientRect(), search = document.querySelector('.search').getBoundingClientRect();
+    if (hit(logo, search)) out.bad.push('header: logo × search');
+    if (getComputedStyle(document.querySelector('header')).position !== 'sticky') out.bad.push('header is not sticky');
+    if (document.querySelector('[data-status], .status-row')) out.bad.push('status filter row still exists');
+    return out;
+  }, { CATS: CONFIG_CATS });
+
+  // row order: חדשים, then every category with games in config order
+  const wantRows = ['חדשים', ...CONFIG_CATS.filter((c) => games.some((g) => g.category === c))];
+  if (JSON.stringify(r.rows) !== JSON.stringify(wantRows)) P(`rows ${JSON.stringify(r.rows)} – expected ${JSON.stringify(wantRows)}`);
+  const newCount = await page.locator('.row[data-row="new"] .card').count();
+  if (newCount !== Math.min(10, games.filter((g) => g.status !== 'soon' && g.url).length)) P(`"חדשים" shows ${newCount} cards`);
+  const wantW = vp.touch ? vp.width * 0.62 : 280;
+  if (Math.abs(r.cardW - wantW) > wantW * 0.06) P(`card width ${Math.round(r.cardW)}px, expected ≈${Math.round(wantW)}px`);
+  const screens = r.height / vp.height;
+  console.log(`${vp.name} ${vp.width}px: ${r.rows.length} rows, card ${Math.round(r.cardW)}px, page ${r.height}px = ${screens.toFixed(2)} screens, overflow=${r.overflow}, broken images=${r.broken.length}, problems=${r.bad.length}, js errors=${errors.length}`);
+  if (vp.touch && screens > 2.4) P(`page is ${screens.toFixed(2)} screens tall (goal ≈2)`);
+  if (r.overflow) P('horizontal overflow');
+  r.broken.forEach((b) => P(`image not loaded ${b}`));
+  r.bad.forEach(P);
+  errors.forEach(P);
+
+  // sideways scrolling in RTL: swipe / arrow moves the first row towards the left (negative scrollLeft)
+  const track = page.locator('.row').nth(1).locator('.track');
+  const before = await track.evaluate((t) => t.scrollLeft);
+  if (vp.touch) {
+    const box = await track.boundingBox();
+    // a real finger swipe from left to right (in RTL that reveals the next cards)
+    const cdp = await ctx.newCDPSession(page), y = Math.round(box.y + 60), x0 = 100;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y }] });
+    for (let i = 1; i <= 12; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + 200 * i / 12, y }] }); await page.waitForTimeout(16); }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    if (await page.locator('#pop.open').count()) P('a swipe opened the popup');
+  } else {
+    await track.hover();
+    await page.waitForTimeout(400);
+    const next = page.locator('.row').nth(1).locator('.arrow.next');
+    if (!(await next.isVisible())) P('desktop: "next" arrow not visible on hover');
+    else await next.click();
+    if (!(await page.locator('.row').nth(1).locator('.arrow.prev').isHidden())) P('"prev" arrow shown at the start of the row');
+  }
+  await page.waitForTimeout(900);
+  const after = await track.evaluate((t) => t.scrollLeft);
+  if (!(after < before - 50)) P(`row did not scroll sideways in RTL (scrollLeft ${before} → ${after})`);
+  const snapped = await track.evaluate((t) => { const tr = t.getBoundingClientRect(), pad = parseFloat(getComputedStyle(t).scrollPaddingRight) || 0;
+    return [...t.querySelectorAll('.card')].some((c) => Math.abs(c.getBoundingClientRect().right - (tr.right - pad)) < 3); });
+  if (!snapped) P('row did not stop on a card edge (scroll-snap)');
+  if (!vp.touch) {
+    await page.waitForTimeout(300);
+    if (!(await page.locator('.row').nth(1).locator('.arrow.prev').isVisible())) P('"prev" arrow missing after scrolling');
+  }
+  await track.evaluate((t) => { t.scrollLeft = 0; });
+
+  // popup: hover 600ms (desktop) / long-press (phone) shows description + buttons; a plain tap does not
+  const card = page.locator('.row').nth(1).locator('.card').first();
+  await card.scrollIntoViewIfNeeded();
+  if (vp.touch) {
+    await card.evaluate(async (c) => {
+      const r = c.getBoundingClientRect(), o = { bubbles: true, pointerType: 'touch', clientX: r.left + 30, clientY: r.top + 30, isPrimary: true };
+      c.dispatchEvent(new PointerEvent('pointerdown', o)); await new Promise((res) => setTimeout(res, 700)); c.dispatchEvent(new PointerEvent('pointerup', o));
+    });
+  } else {
+    await card.hover(); await page.waitForTimeout(250);
+    if (await page.locator('#pop.open').count()) P('popup opened before 600ms of hover');
+    await page.waitForTimeout(700);
+  }
+  const pop = await page.evaluate(() => { const p = document.querySelector('#pop.open'); return p && { desc: p.querySelector('p')?.textContent || '', btns: p.querySelectorAll('.btn').length, inView: (() => { const r = p.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; })() }; });
+  if (!pop) P('popup did not open'); else {
+    if (pop.desc.length < 10) P('popup has no description');
+    if (!pop.btns) P('popup has no play/download button');
+    if (!pop.inView) P('popup is outside the screen');
+  }
+  if (vp.touch) await page.click('#scrim', { position: { x: 10, y: 10 } }); else await page.mouse.move(2, 2);
+  await page.waitForTimeout(400);
+  if (await page.locator('#pop.open').count()) P('popup did not close');
+
+  // search: rows replaced by one grid; clearing brings the rows back
+  await page.fill('#q', 'דוראק'); await page.waitForTimeout(250);
+  const s1 = await page.evaluate(() => ({ rows: getComputedStyle(document.getElementById('rows')).display, n: document.querySelectorAll('#resultsGrid .card').length }));
+  if (s1.rows !== 'none' || s1.n !== 1) P(`search "דוראק": rows ${s1.rows}, ${s1.n} results`);
+  await page.fill('#q', 'zzzzqqq'); await page.waitForTimeout(200);
+  if (!(await page.locator('#empty').isVisible())) P('search with no results shows no message');
+  await page.fill('#q', ''); await page.waitForTimeout(250);
+  if (!(await page.locator('#rows').isVisible()) || (await page.locator('#results').isVisible())) P('clearing the search did not bring the rows back');
+
+  // "הכל" opens the full-screen category view (hash), a compact grid, and Back closes it
+  const cat = wantRows[1];
+  await page.locator(`.row[data-row="${cat}"] .all`).click(); await page.waitForTimeout(500);
+  const cv = await page.evaluate(() => { const v = document.getElementById('catView'), cards = [...v.querySelectorAll('.card')];
+    const tops = cards.map((c) => Math.round(c.getBoundingClientRect().top)); const perRow = tops.filter((t) => t === tops[0]).length;
+    return { open: v.classList.contains('open'), hash: decodeURIComponent(location.hash), n: cards.length, perRow, title: document.getElementById('cvTitle').textContent }; });
+  const catCount = games.filter((g) => g.category === cat).length;
+  if (!cv.open || cv.hash !== `#cat=${cat}` || cv.title !== cat) P(`"הכל" view: ${JSON.stringify(cv)}`);
+  if (cv.n !== catCount) P(`"הכל" view shows ${cv.n} of ${catCount}`);
+  const wantPer = vp.touch ? [2, 2] : [4, 5];
+  if (cv.n >= wantPer[0] && (cv.perRow < wantPer[0] || cv.perRow > wantPer[1])) P(`"הכל" grid has ${cv.perRow} per row`);
+  if (shotsDir) { await fs.mkdir(shotsDir, { recursive: true }); await page.screenshot({ path: path.join(shotsDir, `${vp.name}-category.png`) }); }
+  await page.goBack(); await page.waitForTimeout(500);
+  if (await page.locator('#catView.open').count()) P('browser Back did not close the category view');
+  await page.locator(`.row[data-row="${cat}"] .all`).click(); await page.waitForTimeout(400);
+  await page.click('#cvBack'); await page.waitForTimeout(500);
+  if (await page.locator('#catView.open').count() || /cat=/.test(page.url())) P('back button did not close the category view');
+
+  // statuses: ribbons, clickability, grayscale for soon
   const st = await page.evaluate(() => {
-    const out = { bad: [], counts: {}, order: [] };
-    for (const c of document.querySelectorAll('.card')) {
+    const out = { bad: [], counts: {} };
+    for (const c of document.querySelectorAll('#rows .row:not([data-row="new"]) .card')) {
       const s = ['ready', 'wip', 'soon'].find((x) => c.classList.contains('s-' + x));
-      out.counts[s] = (out.counts[s] || 0) + 1; out.order.push(s);
-      const name = c.querySelector('h2').textContent, rib = c.querySelector('.ribbon span'), img = c.querySelector('.thumb img');
-      const thumb = c.querySelector('.thumb').getBoundingClientRect();
+      out.counts[s] = (out.counts[s] || 0) + 1;
+      const name = c.querySelector('.name').textContent, rib = c.querySelector('.ribbon span'), img = c.querySelector('.thumb img');
+      const thumb = c.querySelector('.thumb').getBoundingClientRect(), meta = c.querySelector('.meta').textContent;
+      if (!c.querySelector('.meta svg')) out.bad.push(`${name}: no category icon`);
       if (s === 'ready' && rib) out.bad.push(`${name}: ready card has a ribbon`);
       if (s !== 'ready') {
-        if (!rib) { out.bad.push(`${name}: no ribbon`); continue; }
         const want = s === 'wip' ? 'בבנייה' : 'בקרוב';
+        if (!meta.includes(want)) out.bad.push(`${name}: status not shown under the name`);
+        if (!rib) { out.bad.push(`${name}: no ribbon`); continue; }
         if (rib.textContent.trim() !== want) out.bad.push(`${name}: ribbon says "${rib.textContent}"`);
         const rr = rib.getBoundingClientRect(), cx = (rr.left + rr.right) / 2, cy = (rr.top + rr.bottom) / 2;
-        if (!(rr.width > 20 && cx > thumb.left && cx < thumb.left + thumb.width / 3 && cy > thumb.top && cy < thumb.top + thumb.height / 3)) out.bad.push(`${name}: ribbon not in the top-left corner`);
-        if (document.elementFromPoint(cx, cy)?.closest('.ribbon') == null && cy > 0 && cy < innerHeight) out.bad.push(`${name}: ribbon hidden under something`);
+        if (!(rr.width > 20 && cx > thumb.left && cx < thumb.left + thumb.width / 3 && cy > thumb.top && cy < thumb.top + thumb.height / 2)) out.bad.push(`${name}: ribbon not in the top-left corner`);
       }
       if (s === 'wip') {
         if (c.tagName !== 'A' || !c.getAttribute('href')) out.bad.push(`${name}: wip card is not a link`);
         if (Math.abs(parseFloat(getComputedStyle(img).opacity) - 0.85) > 0.02) out.bad.push(`${name}: wip image opacity ${getComputedStyle(img).opacity}`);
       }
       if (s === 'soon') {
-        if (c.tagName === 'A' || c.querySelector('a,.btn')) out.bad.push(`${name}: soon card is clickable`);
+        if (c.tagName === 'A' || c.querySelector('a')) out.bad.push(`${name}: soon card is clickable`);
         if (getComputedStyle(c).cursor !== 'default') out.bad.push(`${name}: soon cursor ${getComputedStyle(c).cursor}`);
         if (!/grayscale/.test(getComputedStyle(img).filter)) out.bad.push(`${name}: soon image not grayscale`);
       }
-      if (s === 'ready' && (c.tagName !== 'A' || !c.querySelector('.btn'))) out.bad.push(`${name}: ready card not clickable`);
+      if (s === 'ready' && (c.tagName !== 'A' || c.target !== '_blank')) out.bad.push(`${name}: ready card does not open the game`);
     }
-    const rank = { ready: 0, wip: 1, soon: 2 };
-    for (let i = 1; i < out.order.length; i++) if (rank[out.order[i]] < rank[out.order[i - 1]]) { out.bad.push('cards not sorted ready → wip → soon'); break; }
     return out;
   });
   console.log(`   statuses: ${JSON.stringify(st.counts)}`);
-  st.bad.forEach((b) => problems.push(`${vp.name}: ${b}`));
-  for (const s of ['ready', 'wip', 'soon']) {
-    const chip = page.locator(`.chip[data-status="${s}"]`);
-    if (!(await chip.count())) { if (st.counts[s]) problems.push(`${vp.name}: chip ${s} missing`); continue; }
-    if (!st.counts[s]) problems.push(`${vp.name}: chip ${s} shown with 0 games`);
-    await chip.click(); await page.waitForTimeout(300);
-    const shown = await page.locator('.card').count(), right = await page.locator(`.card.s-${s}`).count();
-    if (shown !== st.counts[s] || right !== shown) problems.push(`${vp.name}: chip ${s} shows ${shown} cards (${right} with that status, expected ${st.counts[s]})`);
+  st.bad.forEach(P);
+  // a tap on a card opens the game in a new tab; a soon card does nothing
+  for (const sel of ['.card.s-ready', '.card.s-wip']) {
+    const c = page.locator(`#rows .row:not([data-row="new"]) ${sel}`).first();
+    if (!(await c.count())) continue;
+    await c.scrollIntoViewIfNeeded();
+    const pop2 = ctx.waitForEvent('page', { timeout: 8000 }).catch(() => null);
+    if (vp.touch) await c.tap(); else await c.click();
+    const tab = await pop2;
+    if (!tab) P(`tapping ${sel} opened nothing`); else await tab.close();
+    await page.keyboard.press('Escape');
   }
-  await page.click('.chip[data-status="all"]'); await page.waitForTimeout(300);
-  // a wip card opens a new tab; a soon card does nothing
-  const wip = page.locator('.card.s-wip').first();
-  if (await wip.count()) {
-    await wip.scrollIntoViewIfNeeded();
-    const pop = page.context().waitForEvent('page', { timeout: 8000 }).catch(() => null);
-    await wip.click(); const tab = await pop;
-    if (!tab) problems.push(`${vp.name}: clicking a wip card opened nothing`); else await tab.close();
-  }
-  const soon = page.locator('.card.s-soon').first();
+  const soon = page.locator('#rows .card.s-soon').first();
   if (await soon.count()) {
     await soon.scrollIntoViewIfNeeded();
     const url = page.url();
-    const pop = page.context().waitForEvent('page', { timeout: 2000 }).catch(() => null);
-    await soon.click(); const tab = await pop;
-    if (tab || page.url() !== url) problems.push(`${vp.name}: clicking a soon card navigated`);
+    const pop3 = ctx.waitForEvent('page', { timeout: 2000 }).catch(() => null);
+    await soon.click(); const tab = await pop3;
+    if (tab || page.url() !== url) P('clicking a soon card navigated');
   }
   await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
   if (shotsDir) {
-    await fs.mkdir(shotsDir, { recursive: true });
-    await page.screenshot({ path: path.join(shotsDir, `${vp.name}.png`), fullPage: vp.name === 'desktop' });
+    await page.screenshot({ path: path.join(shotsDir, `${vp.name}.png`) });
     await page.screenshot({ path: path.join(shotsDir, `${vp.name}-full.png`), fullPage: true });
   }
-  await page.close();
+  await ctx.close();
 }
 await browser.close();
 
