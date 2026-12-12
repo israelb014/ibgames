@@ -13,8 +13,68 @@
     "wip",
     "soon"
   ],
-  "count": 19,
+  "count": 20,
   "games": [
+    {
+      "repo": "kfitsa-gdola",
+      "name": "קפיצה גדולה",
+      "desc": "פלטפורמר דו־ממדי בעברית: ארבעה עולמות, שלבי בונוס ושלושה בוסים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/kfitsa-gdola/play/",
+      "repoUrl": "https://github.com/israelb014/kfitsa-gdola",
+      "releaseUrl": "https://github.com/israelb014/kfitsa-gdola/releases/tag/v2.10.0",
+      "image": "images/kfitsa-gdola.webp",
+      "updated": "2026-12-12",
+      "imageStamp": "2026-12-12T10:44:08Z"
+    },
+    {
+      "repo": "mitbach-balagan",
+      "name": "מטבח בלגן",
+      "desc": "בישול שיתופי לכל המשפחה מול הטלוויזיה, והטלפונים הם השלטים",
+      "category": "משחקים עם חברים",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/mitbach-balagan/",
+      "repoUrl": "https://github.com/israelb014/mitbach-balagan",
+      "releaseUrl": "https://github.com/israelb014/mitbach-balagan/releases/tag/v1.1.13",
+      "image": "images/mitbach-balagan.webp",
+      "updated": "2026-12-12",
+      "imageStamp": "2026-12-12T09:21:02Z"
+    },
+    {
+      "repo": "merotz-wiki",
+      "name": "מרוץ ויקי",
+      "desc": "מרוץ בין ערכים בוויקיפדיה העברית, רק דרך הקישורים שבתוך הערך",
+      "category": "חשיבה ומילים",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/merotz-wiki/",
+      "repoUrl": "https://github.com/israelb014/merotz-wiki",
+      "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.0",
+      "image": "images/merotz-wiki.webp",
+      "updated": "2026-12-12",
+      "imageStamp": "2026-12-12T11:18:54Z"
+    },
     {
       "repo": "hatzava-hakatan",
       "name": "הצבא הקטן",
@@ -36,26 +96,6 @@
       "imageStamp": "2026-12-11T19:21:12Z"
     },
     {
-      "repo": "merotz-wiki",
-      "name": "מרוץ ויקי",
-      "desc": "מרוץ בין ערכים בוויקיפדיה העברית, רק דרך הקישורים שבתוך הערך",
-      "category": "חשיבה ומילים",
-      "status": "ready",
-      "platforms": [
-        "browser",
-        "android",
-        "windows",
-        "linux"
-      ],
-      "type": "play",
-      "url": "https://israelb014.github.io/merotz-wiki/",
-      "repoUrl": "https://github.com/israelb014/merotz-wiki",
-      "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.0",
-      "image": "images/merotz-wiki.webp",
-      "updated": "2026-12-11",
-      "imageStamp": "2026-12-11T11:00:06Z"
-    },
-    {
       "repo": "plishat-hatarnegolot",
       "name": "פלישת התרנגולות",
       "desc": "יורה חלל ארקייד: עשרה שלבים, שני בוסים, האנגר שדרוגים ומצב שני שחקנים",
@@ -74,46 +114,6 @@
       "image": "images/plishat-hatarnegolot.webp",
       "updated": "2026-12-11",
       "imageStamp": "2026-12-11T19:17:59Z"
-    },
-    {
-      "repo": "kfitsa-gdola",
-      "name": "קפיצה גדולה",
-      "desc": "פלטפורמר דו־ממדי בעברית: ארבעה עולמות, שלבי בונוס ושלושה בוסים",
-      "category": "פלטפורמה ופעולה",
-      "status": "ready",
-      "platforms": [
-        "browser",
-        "android",
-        "windows",
-        "linux"
-      ],
-      "type": "play",
-      "url": "https://israelb014.github.io/kfitsa-gdola/play/",
-      "repoUrl": "https://github.com/israelb014/kfitsa-gdola",
-      "releaseUrl": "https://github.com/israelb014/kfitsa-gdola/releases/tag/v2.9.0",
-      "image": "images/kfitsa-gdola.webp",
-      "updated": "2026-12-05",
-      "imageStamp": "2026-12-05T09:49:09Z"
-    },
-    {
-      "repo": "mitbach-balagan",
-      "name": "מטבח בלגן",
-      "desc": "בישול שיתופי לכל המשפחה מול הטלוויזיה, והטלפונים הם השלטים",
-      "category": "משחקים עם חברים",
-      "status": "ready",
-      "platforms": [
-        "browser",
-        "android",
-        "windows",
-        "linux"
-      ],
-      "type": "play",
-      "url": "https://israelb014.github.io/mitbach-balagan/",
-      "repoUrl": "https://github.com/israelb014/mitbach-balagan",
-      "releaseUrl": "https://github.com/israelb014/mitbach-balagan/releases/tag/v1.0.10",
-      "image": "images/mitbach-balagan.webp",
-      "updated": "2026-12-04",
-      "imageStamp": "2026-12-04T12:38:07Z"
     },
     {
       "repo": "gan-mishakim",
@@ -188,6 +188,26 @@
       "imageStamp": "2026-08-24T04:21:13Z"
     },
     {
+      "repo": "kerav-tolaim",
+      "name": "קרב תולעים",
+      "desc": "משחק ארטילריה בתורות: שטח שנהרס, 12 כלי נשק, מחשב חכם, אתגרים ועד 4 קבוצות על מסך אחד",
+      "category": "משחקים עם חברים",
+      "status": "wip",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/kerav-tolaim/",
+      "repoUrl": "https://github.com/israelb014/kerav-tolaim",
+      "releaseUrl": "https://github.com/israelb014/kerav-tolaim/releases/tag/v1.0.0",
+      "image": "images/kerav-tolaim.webp",
+      "updated": "2026-12-12",
+      "imageStamp": "2026-12-12T16:31:59Z"
+    },
+    {
       "repo": "sulam-milim",
       "name": "סולם מילים",
       "desc": "מחליפים אות אחת בכל צעד ומטפסים ממילה למילה עד המטרה",
@@ -222,10 +242,10 @@
       "type": "play",
       "url": "https://israelb014.github.io/ib-bubble/",
       "repoUrl": "https://github.com/israelb014/ib-bubble",
-      "releaseUrl": "https://github.com/israelb014/ib-bubble/releases/tag/v1.1.1",
+      "releaseUrl": "https://github.com/israelb014/ib-bubble/releases/tag/v1.2.0",
       "image": "images/ib-bubble.webp",
       "updated": "2026-12-11",
-      "imageStamp": "2026-12-11T00:37:53Z"
+      "imageStamp": "2026-12-11T22:35:29Z"
     },
     {
       "repo": "beit-hamischakim",
