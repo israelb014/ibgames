@@ -245,7 +245,9 @@ for (const vp of [{ width: 390, height: 844, name: 'mobile', touch: true }, { wi
     await soon.click(); const tab = await pop3;
     if (tab || page.url() !== url) P('clicking a soon card navigated');
   }
-  await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
+  // close anything the checks left open, then rewind every row for the screenshots
+  await page.mouse.move(1, 1); await page.keyboard.press('Escape');
+  await page.evaluate(() => { document.querySelectorAll('.track').forEach((t) => { t.scrollLeft = 0; }); window.scrollTo(0, 0); }); await page.waitForTimeout(500);
   if (shotsDir) {
     await page.screenshot({ path: path.join(shotsDir, `${vp.name}.png`) });
     await page.screenshot({ path: path.join(shotsDir, `${vp.name}-full.png`), fullPage: true });
