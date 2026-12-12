@@ -15,6 +15,7 @@
 // Needs: gh (GH_TOKEN in CI), playwright (chromium), sharp. Run: node scripts/build.mjs [--force] [--only repo]
 
 import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 import fs from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -101,8 +102,9 @@ async function httpGet(url, { text = false, timeout = 20000 } = {}) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const res = await fetch(url, { redirect: 'follow', headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(timeout) });
-      if (!text) { res.body?.cancel?.(); return { status: res.status, url: res.url }; }
-      return { status: res.status, url: res.url, body: res.ok ? await res.text() : '' };
+      const modified = res.headers.get('last-modified');
+      if (!text) { res.body?.cancel?.(); return { status: res.status, url: res.url, modified }; }
+      return { status: res.status, url: res.url, modified, body: res.ok ? await res.text() : '' };
     } catch (e) {
       if (attempt === 2) return { status: 0, error: e.message };
       await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
@@ -193,10 +195,48 @@ function soonOnly(repo, o, info) {
 
 const tryGh = (endpoint, params) => gh(endpoint, params).catch(() => null);
 
+// a game hosted outside GitHub (e.g. Firebase Hosting): "standalone": true in its override.
+// No repo is read – name, desc, links and category come from games.config.json; links must answer 200.
+async function describeStandalone(id, o, status) {
+  if (!o.name) return { skip: 'משחק בלי מאגר, אבל בלי שם' };
+  let play = null, download = null, pageHtml = '', modified = null;
+  if (o.play) {
+    const r = await httpGet(o.play, { text: true });
+    if (r.status === 200) { play = o.play; pageHtml = r.body; modified = r.modified; }
+  }
+  if (o.download) {
+    const r = await httpGet(o.download);
+    if (r.status === 200) { download = o.download; modified ||= r.modified; }
+  }
+  if (!play && !download) return status === 'soon' ? soonOnly(id, o, null) : { skip: o.play || o.download ? 'הקישור לא עובד' : 'אין קישור למשחק' };
+  const desc = o.desc || [pageDesc(pageHtml)].find(hasHebrew) || '';
+  const updated = o.updated || (modified ? new Date(modified).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10));
+  return {
+    game: {
+      repo: id,
+      name: o.name,
+      desc: oneLine(desc),
+      category: CONFIG.categories.includes(o.category) ? o.category : guessCategory(`${o.name} ${desc}`),
+      status,
+      platforms: platformsFrom(download ? [download] : [], !!play),
+      type: play ? 'play' : 'download',
+      url: play || download,
+      repoUrl: null,
+      releaseUrl: download,
+      image: `images/${id}.webp`,
+      updated,
+      // the image is redone when the hosted site is redeployed (Last-Modified) or the entry changes
+      pushedAt: `site:${createHash('sha1').update(`${modified || ''}|${JSON.stringify(o)}`).digest('hex').slice(0, 12)}`,
+    },
+    pagesHtml: pageHtml, pagesUrl: play || '', info: null, override: o,
+  };
+}
+
 async function describe(repo, manifest, scannedInfo) {
   // ibgames.json wins over games.config.json, field by field
   const o = { ...(CONFIG.overrides[repo] || {}), ...(manifest || {}) };
   const status = STATUSES.includes(o.status) ? o.status : 'ready';
+  if (o.standalone) return describeStandalone(repo, o, status);
   const info = (await tryGh(`repos/${OWNER}/${repo}`)) || scannedInfo || null;
   const unusable = !info ? 'מאגר פרטי או לא קיים – אין קישור ציבורי' : info.private ? 'מאגר פרטי או לא קיים – אין קישור ציבורי'
     : info.archived && !o.play ? 'מאגר בארכיון' : info.size === 0 && !o.play && !o.download ? 'מאגר ריק' : null;
@@ -294,7 +334,8 @@ async function screenshot(url, o = {}) {
       await page.waitForTimeout(1500);
     }
     if (o.clicks?.length) await page.waitForTimeout(o.afterWait ?? 2000);
-    return await page.screenshot({ type: 'png' });
+    // finishAnimations: end CSS transitions first (menus that fade out over the game)
+    return await page.screenshot({ type: 'png', animations: o.finishAnimations ? 'disabled' : 'allow' });
   } finally {
     await ctx.close();
   }
@@ -472,7 +513,7 @@ async function main() {
     if (m) manifests[r.name] = m;
   }));
   // seed repos may be private or not in the scan – still honour their ibgames.json if readable
-  for (const r of CONFIG.seed) if (!manifests[r] && !scanned.some((x) => x.name === r)) { const m = await readManifest(r); if (m) manifests[r] = m; }
+  for (const r of CONFIG.seed) if (!CONFIG.overrides[r]?.standalone && !manifests[r] && !scanned.some((x) => x.name === r)) { const m = await readManifest(r); if (m) manifests[r] = m; }
   // source 3: topic
   let tagged = [];
   try { tagged = await topicRepos(); } catch (e) { log(`topic search failed (${e.message})`); }

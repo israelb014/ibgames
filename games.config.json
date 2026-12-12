@@ -42,7 +42,11 @@
     "ib-of-two",
     "ramon40",
     "flappy",
-    "plishat-hatarnegolot"
+    "plishat-hatarnegolot",
+    "angry-tech",
+    "tech-ninja",
+    "super-technai",
+    "technai-konen"
   ],
   "exclude": [
     "ibgames"
@@ -205,6 +209,55 @@
       "play": "https://israelb014.github.io/plishat-hatarnegolot/",
       "shot": {
         "wait": 9000
+      }
+    },
+    "angry-tech": {
+      "name": "טכנאי זועם",
+      "desc": "פאזל פיזיקה: יורים כלי עבודה בקלע על מחשבים עצבניים, 36 תקלות בשלושה אזורים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "standalone": true,
+      "play": "https://angry-tech-ac1373.web.app/",
+      "shot": {
+        "clicks": [
+          "text=התחל משמרת",
+          "text=המעבדה",
+          [
+            1003,
+            250
+          ]
+        ],
+        "afterWait": 5000,
+        "finishAnimations": true
+      }
+    },
+    "tech-ninja": {
+      "name": "טכנאי נינג'ה",
+      "desc": "עוד משחק בסדרת הטכנאי – הגרסה לדפדפן עוד לא עלתה לאתר",
+      "category": "פלטפורמה ופעולה",
+      "status": "soon",
+      "standalone": true
+    },
+    "super-technai": {
+      "name": "סופר טכנאי",
+      "desc": "עוד משחק בסדרת הטכנאי – הגרסה לדפדפן עוד לא עלתה לאתר",
+      "category": "פלטפורמה ופעולה",
+      "status": "soon",
+      "standalone": true
+    },
+    "technai-konen": {
+      "name": "טכנאי כונן",
+      "desc": "משמרת כוננות IT: ממיינים התראות ניטור לפני שהטיימר נגמר – לטפל עכשיו, לתזמן לבוקר או לסגור",
+      "category": "סימולציה",
+      "status": "ready",
+      "standalone": true,
+      "play": "https://technai-konen.web.app/",
+      "shot": {
+        "clicks": [
+          "#btn-howto-done",
+          "#btn-start"
+        ],
+        "afterWait": 6000
       }
     }
   }

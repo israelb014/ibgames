@@ -13,7 +13,7 @@
     "wip",
     "soon"
   ],
-  "count": 20,
+  "count": 24,
   "games": [
     {
       "repo": "kfitsa-gdola",
@@ -186,6 +186,40 @@
       "image": "images/slideAclaude.webp",
       "updated": "2026-08-24",
       "imageStamp": "2026-08-24T04:21:13Z"
+    },
+    {
+      "repo": "technai-konen",
+      "name": "טכנאי כונן",
+      "desc": "משמרת כוננות IT: ממיינים התראות ניטור לפני שהטיימר נגמר – לטפל עכשיו, לתזמן לבוקר או לסגור",
+      "category": "סימולציה",
+      "status": "ready",
+      "platforms": [
+        "browser"
+      ],
+      "type": "play",
+      "url": "https://technai-konen.web.app/",
+      "repoUrl": null,
+      "releaseUrl": null,
+      "image": "images/technai-konen.webp",
+      "updated": "2026-07-28",
+      "imageStamp": "site:8e85c24dfab2"
+    },
+    {
+      "repo": "angry-tech",
+      "name": "טכנאי זועם",
+      "desc": "פאזל פיזיקה: יורים כלי עבודה בקלע על מחשבים עצבניים, 36 תקלות בשלושה אזורים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "browser"
+      ],
+      "type": "play",
+      "url": "https://angry-tech-ac1373.web.app/",
+      "repoUrl": null,
+      "releaseUrl": null,
+      "image": "images/angry-tech.webp",
+      "updated": "2026-07-24",
+      "imageStamp": "site:14a56a9d3dba"
     },
     {
       "repo": "kerav-tolaim",
@@ -391,6 +425,36 @@
       "image": "images/dorak.webp",
       "updated": "2026-09-15",
       "imageStamp": "2026-09-15T08:31:07Z"
+    },
+    {
+      "repo": "tech-ninja",
+      "name": "טכנאי נינג'ה",
+      "desc": "עוד משחק בסדרת הטכנאי – הגרסה לדפדפן עוד לא עלתה לאתר",
+      "category": "פלטפורמה ופעולה",
+      "status": "soon",
+      "platforms": [],
+      "type": "soon",
+      "url": null,
+      "repoUrl": null,
+      "releaseUrl": null,
+      "image": "images/tech-ninja.webp",
+      "updated": "2026-12-12",
+      "imageStamp": "soon"
+    },
+    {
+      "repo": "super-technai",
+      "name": "סופר טכנאי",
+      "desc": "עוד משחק בסדרת הטכנאי – הגרסה לדפדפן עוד לא עלתה לאתר",
+      "category": "פלטפורמה ופעולה",
+      "status": "soon",
+      "platforms": [],
+      "type": "soon",
+      "url": null,
+      "repoUrl": null,
+      "releaseUrl": null,
+      "image": "images/super-technai.webp",
+      "updated": "2026-12-12",
+      "imageStamp": "soon"
     }
   ],
   "skipped": [
