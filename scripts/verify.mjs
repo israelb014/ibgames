@@ -245,6 +245,43 @@ for (const vp of [{ width: 390, height: 844, name: 'mobile', touch: true }, { wi
     await soon.click(); const tab = await pop3;
     if (tab || page.url() !== url) P('clicking a soon card navigated');
   }
+  // "הכל במסך אחד": every game on one screen, no scrolling, remembered, Back works
+  await page.keyboard.press('Escape'); await page.mouse.move(1, 1);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.click('#viewBtn'); await page.waitForTimeout(900);
+  const home = await homeCheck(page, games.length);
+  console.log(`   one-screen view: ${home.layout}, names ${home.noname ? 'hidden' : `${home.font}px`}`);
+  home.bad.forEach((b) => P(`one-screen view: ${b}`));
+  if (!/#all$/.test(page.url())) P('one-screen view: URL hash is not #all');
+  if (shotsDir) await page.screenshot({ path: path.join(shotsDir, `${vp.name}-all.png`) });
+  // search inside the view: only matches, bigger tiles
+  await page.fill('#q', 'קפיצה'); await page.waitForTimeout(500);
+  const hs = await homeCheck(page, games.filter((g) => /קפיצה/.test(`${g.name} ${g.desc}`)).length);
+  hs.bad.forEach((b) => P(`one-screen search: ${b}`));
+  if (!(hs.size > home.size)) P(`one-screen search: tiles not bigger (${home.size} → ${hs.size})`);
+  await page.fill('#q', ''); await page.waitForTimeout(400);
+  // tap a tile opens the game; hover / long-press opens the popup
+  const t1 = page.locator('#homeGrid .tile.s-ready').first();
+  const tabP = ctx.waitForEvent('page', { timeout: 8000 }).catch(() => null);
+  if (vp.touch) await t1.tap(); else await t1.click();
+  const tab1 = await tabP; if (!tab1) P('one-screen view: tapping a tile opened nothing'); else await tab1.close();
+  if (vp.touch) {
+    await t1.evaluate(async (c) => { const r = c.getBoundingClientRect(), o = { bubbles: true, pointerType: 'touch', clientX: r.left + 10, clientY: r.top + 10, isPrimary: true };
+      c.dispatchEvent(new PointerEvent('pointerdown', o)); await new Promise((res) => setTimeout(res, 700)); c.dispatchEvent(new PointerEvent('pointerup', o)); });
+  } else { await page.mouse.move(1, 1); await t1.hover(); await page.waitForTimeout(900); }
+  if (!(await page.locator('#pop.open').count())) P('one-screen view: popup did not open');
+  await page.keyboard.press('Escape'); await page.mouse.move(1, 1);
+  // remembered after a reload; the button returns to the rows; Back returns to the view
+  await page.goto(base, { waitUntil: 'networkidle' }); await page.waitForTimeout(700);
+  if (!(await page.evaluate(() => document.body.classList.contains('homeview') && location.hash === '#all'))) P('one-screen view not remembered after reload');
+  await page.click('#viewBtn'); await page.waitForTimeout(500);
+  if (await page.evaluate(() => document.body.classList.contains('homeview') || !document.getElementById('rows').offsetHeight)) P('second tap did not return to the rows');
+  await page.click('#viewBtn'); await page.waitForTimeout(500);
+  await page.goBack(); await page.waitForTimeout(500);
+  if (await page.evaluate(() => document.body.classList.contains('homeview'))) P('browser Back did not leave the one-screen view');
+  await page.goto(base, { waitUntil: 'networkidle' }); await page.waitForTimeout(500);
+  if (await page.evaluate(() => document.body.classList.contains('homeview'))) P('rows choice not remembered after reload');
+
   // close anything the checks left open, then rewind every row for the screenshots
   await page.mouse.move(1, 1); await page.keyboard.press('Escape');
   await page.evaluate(() => { document.querySelectorAll('.track').forEach((t) => { t.scrollLeft = 0; }); window.scrollTo(0, 0); }); await page.waitForTimeout(500);
@@ -253,6 +290,57 @@ for (const vp of [{ width: 390, height: 844, name: 'mobile', touch: true }, { wi
     await page.screenshot({ path: path.join(shotsDir, `${vp.name}-full.png`), fullPage: true });
   }
   await ctx.close();
+}
+
+// one-screen view checks: no scroll at all, every tile fully on screen below the header, squares, no overlaps, names ≥ 9px or hidden
+async function homeCheck(page, expected) {
+  return page.evaluate((expected) => {
+    const out = { bad: [] }, de = document.documentElement, home = document.getElementById('home');
+    if (de.scrollHeight > innerHeight || de.scrollWidth > de.clientWidth) out.bad.push(`page scrolls (${de.scrollWidth}×${de.scrollHeight} in ${de.clientWidth}×${innerHeight})`);
+    if (home.scrollHeight > home.clientHeight + 1 || home.scrollWidth > home.clientWidth + 1) out.bad.push('view itself scrolls');
+    const tiles = [...document.querySelectorAll('#homeGrid .tile')];
+    if (tiles.length !== expected) out.bad.push(`${tiles.length} tiles, expected ${expected}`);
+    const hb = document.querySelector('header').getBoundingClientRect().bottom;
+    out.noname = home.classList.contains('noname'); out.layout = home.dataset.layout;
+    const rects = tiles.map((t) => t.getBoundingClientRect());
+    tiles.forEach((t, i) => {
+      const r = rects[i], th = t.querySelector('.thumb').getBoundingClientRect(), nm = t.querySelector('.name');
+      const label = t.getAttribute('title');
+      if (r.top < hb - 0.5 || r.bottom > innerHeight + 0.5 || r.left < -0.5 || r.right > de.clientWidth + 0.5) out.bad.push(`${label}: not fully visible`);
+      if (Math.abs(th.width - th.height) > 1) out.bad.push(`${label}: tile not square`);
+      if (!out.noname) {
+        const fs = parseFloat(getComputedStyle(nm).fontSize); out.font = fs;
+        if (fs < 9) out.bad.push(`${label}: name ${fs}px`);
+        if (getComputedStyle(nm).textOverflow !== 'ellipsis' || nm.getBoundingClientRect().bottom > innerHeight + 0.5) out.bad.push(`${label}: name cut or not one line`);
+      } else if (nm.offsetHeight) out.bad.push(`${label}: name shown although names are hidden`);
+      const st = ['wip', 'soon'].find((x) => t.classList.contains('s-' + x));
+      if (st && !t.querySelector('.ribbon')) out.bad.push(`${label}: no ${st} badge`);
+    });
+    const hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+    for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) if (hit(rects[i], rects[j])) { out.bad.push(`tiles ${i} × ${j} overlap`); i = rects.length; break; }
+    out.size = rects[0] ? Math.round(rects[0].width) : 0;
+    return out;
+  }, expected);
+}
+
+// stress: 6× the games (tiny tiles, names hidden) still fit on one screen at both sizes
+for (const vp of [{ width: 390, height: 844, name: 'mobile' }, { width: 1440, height: 900, name: 'desktop' }]) {
+  const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+  await page.route('**/games.json', async (route) => {
+    const j = await (await route.fetch()).json(); const one = j.games; j.games = [];
+    for (let k = 0; k < 6; k++) j.games.push(...one.map((g) => ({ ...g, repo: `${g.repo}~${k}` })));
+    await route.fulfill({ json: j });
+  });
+  await page.goto(base + '#all', { waitUntil: 'networkidle' }); await page.waitForTimeout(1500);
+  const n = await page.evaluate(() => fetch('games.json').then((r) => r.json()).then((j) => j.games.length));
+  const r = await homeCheck(page, n);
+  console.log(`${vp.name} one-screen stress (${n} games): ${r.layout}, names ${r.noname ? 'hidden' : `${r.font}px`}, problems=${r.bad.length}`);
+  r.bad.slice(0, 5).forEach((b) => problems.push(`${vp.name} stress: ${b}`));
+  // rotate / resize: still fits
+  await page.setViewportSize({ width: vp.height, height: vp.width }); await page.waitForTimeout(600);
+  const r2 = await homeCheck(page, n);
+  r2.bad.slice(0, 5).forEach((b) => problems.push(`${vp.name} rotated: ${b}`));
+  await page.close();
 }
 await browser.close();
 
