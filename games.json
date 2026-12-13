@@ -16,6 +16,26 @@
   "count": 27,
   "games": [
     {
+      "repo": "merotz-wiki",
+      "name": "מרוץ ויקי",
+      "desc": "מרוץ בין ערכים בוויקיפדיה העברית, רק דרך הקישורים שבתוך הערך",
+      "category": "חשיבה ומילים",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/merotz-wiki/",
+      "repoUrl": "https://github.com/israelb014/merotz-wiki",
+      "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.0",
+      "image": "images/merotz-wiki.webp",
+      "updated": "2026-12-13",
+      "imageStamp": "2026-12-13T09:13:59Z"
+    },
+    {
       "repo": "kfitsa-gdola",
       "name": "קפיצה גדולה",
       "desc": "פלטפורמר דו־ממדי בעברית: ארבעה עולמות, שלבי בונוס ושלושה בוסים",
@@ -54,26 +74,6 @@
       "image": "images/mitbach-balagan.webp",
       "updated": "2026-12-12",
       "imageStamp": "2026-12-12T09:21:02Z"
-    },
-    {
-      "repo": "merotz-wiki",
-      "name": "מרוץ ויקי",
-      "desc": "מרוץ בין ערכים בוויקיפדיה העברית, רק דרך הקישורים שבתוך הערך",
-      "category": "חשיבה ומילים",
-      "status": "ready",
-      "platforms": [
-        "browser",
-        "android",
-        "windows",
-        "linux"
-      ],
-      "type": "play",
-      "url": "https://israelb014.github.io/merotz-wiki/",
-      "repoUrl": "https://github.com/israelb014/merotz-wiki",
-      "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.0",
-      "image": "images/merotz-wiki.webp",
-      "updated": "2026-12-12",
-      "imageStamp": "2026-12-12T11:18:54Z"
     },
     {
       "repo": "hatzava-hakatan",
@@ -492,7 +492,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/tech-ninja.webp",
-      "updated": "2026-12-12",
+      "updated": "2026-12-13",
       "imageStamp": "soon"
     },
     {
@@ -507,7 +507,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/super-technai.webp",
-      "updated": "2026-12-12",
+      "updated": "2026-12-13",
       "imageStamp": "soon"
     }
   ],
