@@ -47,7 +47,8 @@
     "tech-ninja",
     "super-technai",
     "technai-konen",
-    "kfitsa-gdola-3d"
+    "kfitsa-gdola-3d",
+    "ib-hero"
   ],
   "exclude": [
     "ibgames"
@@ -312,6 +313,15 @@
       "play": "https://israelb014.github.io/kfitsa-gdola-3d/play/",
       "download": "https://israelb014.github.io/kfitsa-gdola-3d/",
       "art": "https://israelb014.github.io/kfitsa-gdola-3d/img/v2_w1l1.jpg",
+      "preferArt": true
+    },
+    "ib-hero": {
+      "name": "IB Hero",
+      "desc": "משחק קצב בסגנון גיטרה: שירים חופשיים, הקבצים שלך או גיטרה אמיתית מול המיקרופון",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "download": "https://israelb014.github.io/ib-hero/",
+      "art": "https://raw.githubusercontent.com/israelb014/ib-hero/main/public/cover.jpg",
       "preferArt": true
     }
   }
