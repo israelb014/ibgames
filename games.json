@@ -13,7 +13,7 @@
     "wip",
     "soon"
   ],
-  "count": 27,
+  "count": 28,
   "games": [
     {
       "repo": "merotz-wiki",
@@ -34,6 +34,25 @@
       "image": "images/merotz-wiki.webp",
       "updated": "2026-12-13",
       "imageStamp": "2026-12-13T09:13:59Z"
+    },
+    {
+      "repo": "ib-hero",
+      "name": "IB Hero",
+      "desc": "משחק קצב בסגנון גיטרה: שירים חופשיים, הקבצים שלך או גיטרה אמיתית מול המיקרופון",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "download",
+      "url": "https://israelb014.github.io/ib-hero/",
+      "repoUrl": "https://github.com/israelb014/ib-hero",
+      "releaseUrl": "https://github.com/israelb014/ib-hero/releases/tag/v1.0.0",
+      "image": "images/ib-hero.webp",
+      "updated": "2026-12-13",
+      "imageStamp": "2026-12-13T21:52:49Z"
     },
     {
       "repo": "kfitsa-gdola",
