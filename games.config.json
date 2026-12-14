@@ -48,12 +48,22 @@
     "super-technai",
     "technai-konen",
     "kfitsa-gdola-3d",
-    "ib-hero"
+    "ib-hero",
+    "71"
   ],
   "exclude": [
     "ibgames"
   ],
   "overrides": {
+    "71": {
+      "name": "71",
+      "desc": "חיית מחמד של כושר: יצור זוהר שבוקע מביצה וגדל מהצעדים, השינה, החלבון והרכיבות שלך",
+      "category": "סימולציה",
+      "status": "ready",
+      "download": "https://israelb014.github.io/71/download/",
+      "art": "https://raw.githubusercontent.com/israelb014/71/main/public/cover.jpg",
+      "preferArt": true
+    },
     "kfitsa-gdola": {
       "name": "קפיצה גדולה",
       "desc": "פלטפורמר דו־ממדי בעברית: ארבעה עולמות, שלבי בונוס ושלושה בוסים",
