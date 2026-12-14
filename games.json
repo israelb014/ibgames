@@ -13,7 +13,7 @@
     "wip",
     "soon"
   ],
-  "count": 28,
+  "count": 29,
   "games": [
     {
       "repo": "merotz-wiki",
@@ -32,8 +32,27 @@
       "repoUrl": "https://github.com/israelb014/merotz-wiki",
       "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.0",
       "image": "images/merotz-wiki.webp",
-      "updated": "2026-12-13",
-      "imageStamp": "2026-12-13T09:13:59Z"
+      "updated": "2026-12-14",
+      "imageStamp": "2026-12-14T09:36:42Z"
+    },
+    {
+      "repo": "71",
+      "name": "71",
+      "desc": "חיית מחמד של כושר: יצור זוהר שבוקע מביצה וגדל מהצעדים, השינה, החלבון והרכיבות שלך",
+      "category": "סימולציה",
+      "status": "ready",
+      "platforms": [
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "download",
+      "url": "https://israelb014.github.io/71/download/",
+      "repoUrl": "https://github.com/israelb014/71",
+      "releaseUrl": "https://github.com/israelb014/71/releases/tag/v1.0.0",
+      "image": "images/71.webp",
+      "updated": "2026-12-14",
+      "imageStamp": "2026-12-14T17:45:56Z"
     },
     {
       "repo": "ib-hero",
@@ -49,7 +68,7 @@
       "type": "download",
       "url": "https://israelb014.github.io/ib-hero/",
       "repoUrl": "https://github.com/israelb014/ib-hero",
-      "releaseUrl": "https://github.com/israelb014/ib-hero/releases/tag/v1.0.0",
+      "releaseUrl": "https://github.com/israelb014/ib-hero/releases/tag/v1.0.1",
       "image": "images/ib-hero.webp",
       "updated": "2026-12-13",
       "imageStamp": "2026-12-13T21:52:49Z"
@@ -511,7 +530,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/tech-ninja.webp",
-      "updated": "2026-12-13",
+      "updated": "2026-12-14",
       "imageStamp": "soon"
     },
     {
@@ -526,7 +545,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/super-technai.webp",
-      "updated": "2026-12-13",
+      "updated": "2026-12-14",
       "imageStamp": "soon"
     }
   ],
