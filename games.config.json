@@ -50,7 +50,8 @@
     "kfitsa-gdola-3d",
     "ib-hero",
     "71",
-    "hanachash-harav"
+    "hanachash-harav",
+    "kibush-shetach"
   ],
   "exclude": [
     "ibgames"
@@ -343,6 +344,16 @@
       "play": "https://israelb014.github.io/hanachash-harav/",
       "download": "https://israelb014.github.io/hanachash-harav/download.html",
       "art": "https://raw.githubusercontent.com/israelb014/hanachash-harav/main/design/mockups/03_gameplay_forest.png",
+      "preferArt": true
+    },
+    "kibush-shetach": {
+      "name": "כיבוש שטח",
+      "desc": "כיבוש שטח בתלת־ממד בסגנון Xonix: רחפן, קו ניאון, כדורים קופצים, 5 עולמות ו־50 שלבים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "play": "https://israelb014.github.io/kibush-shetach/",
+      "download": "https://israelb014.github.io/kibush-shetach/download.html",
+      "art": "https://raw.githubusercontent.com/israelb014/kibush-shetach/main/design/mockups/03_gameplay_lab.png",
       "preferArt": true
     }
   }
