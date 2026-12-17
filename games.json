@@ -13,7 +13,7 @@
     "wip",
     "soon"
   ],
-  "count": 30,
+  "count": 31,
   "games": [
     {
       "repo": "merotz-wiki",
@@ -54,6 +54,26 @@
       "image": "images/hanachash-harav.webp",
       "updated": "2026-12-17",
       "imageStamp": "2026-12-17T12:32:04Z"
+    },
+    {
+      "repo": "kibush-shetach",
+      "name": "כיבוש שטח",
+      "desc": "כיבוש שטח בתלת־ממד בסגנון Xonix: רחפן, קו ניאון, כדורים קופצים, 5 עולמות ו־50 שלבים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/kibush-shetach/",
+      "repoUrl": "https://github.com/israelb014/kibush-shetach",
+      "releaseUrl": "https://github.com/israelb014/kibush-shetach/releases/tag/v1.0.0",
+      "image": "images/kibush-shetach.webp",
+      "updated": "2026-12-17",
+      "imageStamp": "2026-12-17T12:44:11Z"
     },
     {
       "repo": "mitbach-balagan",
