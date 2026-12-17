@@ -32,8 +32,8 @@
       "repoUrl": "https://github.com/israelb014/merotz-wiki",
       "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.0",
       "image": "images/merotz-wiki.webp",
-      "updated": "2026-12-16",
-      "imageStamp": "2026-12-16T09:33:56Z"
+      "updated": "2026-12-17",
+      "imageStamp": "2026-12-17T01:51:33Z"
     },
     {
       "repo": "mitbach-balagan",
@@ -530,7 +530,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/tech-ninja.webp",
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "imageStamp": "soon"
     },
     {
@@ -545,7 +545,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/super-technai.webp",
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "imageStamp": "soon"
     }
   ],
