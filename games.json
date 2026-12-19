@@ -32,8 +32,8 @@
       "repoUrl": "https://github.com/israelb014/merotz-wiki",
       "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.0",
       "image": "images/merotz-wiki.webp",
-      "updated": "2026-12-18",
-      "imageStamp": "2026-12-18T00:52:59Z"
+      "updated": "2026-12-19",
+      "imageStamp": "2026-12-19T00:47:07Z"
     },
     {
       "repo": "hanachash-harav",
@@ -50,10 +50,10 @@
       "type": "play",
       "url": "https://israelb014.github.io/hanachash-harav/",
       "repoUrl": "https://github.com/israelb014/hanachash-harav",
-      "releaseUrl": "https://github.com/israelb014/hanachash-harav/releases/tag/v1.0.0",
+      "releaseUrl": "https://github.com/israelb014/hanachash-harav/releases/tag/v1.1.0",
       "image": "images/hanachash-harav.webp",
-      "updated": "2026-12-17",
-      "imageStamp": "2026-12-17T12:32:04Z"
+      "updated": "2026-12-19",
+      "imageStamp": "2026-12-19T07:10:21Z"
     },
     {
       "repo": "kibush-shetach",
@@ -70,10 +70,10 @@
       "type": "play",
       "url": "https://israelb014.github.io/kibush-shetach/",
       "repoUrl": "https://github.com/israelb014/kibush-shetach",
-      "releaseUrl": "https://github.com/israelb014/kibush-shetach/releases/tag/v1.0.0",
+      "releaseUrl": "https://github.com/israelb014/kibush-shetach/releases/tag/v1.1.0",
       "image": "images/kibush-shetach.webp",
-      "updated": "2026-12-17",
-      "imageStamp": "2026-12-17T12:44:11Z"
+      "updated": "2026-12-19",
+      "imageStamp": "2026-12-19T06:48:48Z"
     },
     {
       "repo": "mitbach-balagan",
@@ -570,7 +570,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/tech-ninja.webp",
-      "updated": "2026-12-18",
+      "updated": "2026-12-19",
       "imageStamp": "soon"
     },
     {
@@ -585,7 +585,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/super-technai.webp",
-      "updated": "2026-12-18",
+      "updated": "2026-12-19",
       "imageStamp": "soon"
     }
   ],
