@@ -13,8 +13,48 @@
     "wip",
     "soon"
   ],
-  "count": 31,
+  "count": 33,
   "games": [
+    {
+      "repo": "hatzava-hakatan",
+      "name": "הצבא הקטן",
+      "desc": "מגייסים חיילים ויוצאים למסע של 48 שלבים עד הקרב מול שר השדים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/hatzava-hakatan/",
+      "repoUrl": "https://github.com/israelb014/hatzava-hakatan",
+      "releaseUrl": "https://github.com/israelb014/hatzava-hakatan/releases/tag/v1.2.1",
+      "image": "images/hatzava-hakatan.webp",
+      "updated": "2026-12-19",
+      "imageStamp": "2026-12-19T13:03:50Z"
+    },
+    {
+      "repo": "mitbach-balagan",
+      "name": "מטבח בלגן",
+      "desc": "בישול שיתופי לכל המשפחה מול הטלוויזיה, והטלפונים הם השלטים",
+      "category": "משחקים עם חברים",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/mitbach-balagan/",
+      "repoUrl": "https://github.com/israelb014/mitbach-balagan",
+      "releaseUrl": "https://github.com/israelb014/mitbach-balagan/releases/tag/v1.1.15",
+      "image": "images/mitbach-balagan.webp",
+      "updated": "2026-12-19",
+      "imageStamp": "2026-12-19T10:45:51Z"
+    },
     {
       "repo": "merotz-wiki",
       "name": "מרוץ ויקי",
@@ -30,10 +70,27 @@
       "type": "play",
       "url": "https://israelb014.github.io/merotz-wiki/",
       "repoUrl": "https://github.com/israelb014/merotz-wiki",
-      "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.0",
+      "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.4",
       "image": "images/merotz-wiki.webp",
       "updated": "2026-12-19",
-      "imageStamp": "2026-12-19T00:47:07Z"
+      "imageStamp": "2026-12-19T23:56:56Z"
+    },
+    {
+      "repo": "mishmeret-layla",
+      "name": "משמרת לילה",
+      "desc": "משחק יריות על מסילה בתלת־ממד, ישר בדפדפן",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "browser"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/mishmeret-layla/",
+      "repoUrl": "https://github.com/israelb014/mishmeret-layla",
+      "releaseUrl": null,
+      "image": "images/mishmeret-layla.webp",
+      "updated": "2026-12-19",
+      "imageStamp": "2026-12-19T12:54:17Z"
     },
     {
       "repo": "hanachash-harav",
@@ -76,10 +133,10 @@
       "imageStamp": "2026-12-19T06:48:48Z"
     },
     {
-      "repo": "mitbach-balagan",
-      "name": "מטבח בלגן",
-      "desc": "בישול שיתופי לכל המשפחה מול הטלוויזיה, והטלפונים הם השלטים",
-      "category": "משחקים עם חברים",
+      "repo": "mivtza-beitza",
+      "name": "מבצע ביצה",
+      "desc": "משחק קלע פיזיקלי (Phaser + Matter.js): דפדפן, Android, Windows, Linux",
+      "category": "קלפים ולוח",
       "status": "ready",
       "platforms": [
         "browser",
@@ -88,12 +145,12 @@
         "linux"
       ],
       "type": "play",
-      "url": "https://israelb014.github.io/mitbach-balagan/",
-      "repoUrl": "https://github.com/israelb014/mitbach-balagan",
-      "releaseUrl": "https://github.com/israelb014/mitbach-balagan/releases/tag/v1.1.13",
-      "image": "images/mitbach-balagan.webp",
-      "updated": "2026-12-14",
-      "imageStamp": "2026-12-14T21:13:28Z"
+      "url": "https://israelb014.github.io/mivtza-beitza/",
+      "repoUrl": "https://github.com/israelb014/mivtza-beitza",
+      "releaseUrl": "https://github.com/israelb014/mivtza-beitza/releases/tag/v1.0.3",
+      "image": "images/mivtza-beitza.webp",
+      "updated": "2026-12-19",
+      "imageStamp": "2026-12-19T12:38:44Z"
     },
     {
       "repo": "gan-mishakim",
@@ -193,26 +250,6 @@
       "imageStamp": "2026-12-12T10:44:08Z"
     },
     {
-      "repo": "hatzava-hakatan",
-      "name": "הצבא הקטן",
-      "desc": "מגייסים חיילים ויוצאים למסע של 48 שלבים עד הקרב מול שר השדים",
-      "category": "פלטפורמה ופעולה",
-      "status": "ready",
-      "platforms": [
-        "browser",
-        "android",
-        "windows",
-        "linux"
-      ],
-      "type": "play",
-      "url": "https://israelb014.github.io/hatzava-hakatan/",
-      "repoUrl": "https://github.com/israelb014/hatzava-hakatan",
-      "releaseUrl": "https://github.com/israelb014/hatzava-hakatan/releases/tag/v1.2.0",
-      "image": "images/hatzava-hakatan.webp",
-      "updated": "2026-12-11",
-      "imageStamp": "2026-12-11T19:21:12Z"
-    },
-    {
       "repo": "pitzutz-gadol",
       "name": "פיצוץ גדול",
       "desc": "מבוך ורימונים: ארבעה עולמות, ארבעה בוסים ומצב קרב נגד בוטים",
@@ -230,23 +267,6 @@
       "image": "images/pitzutz-gadol.webp",
       "updated": "2026-11-06",
       "imageStamp": "2026-11-06T09:46:24Z"
-    },
-    {
-      "repo": "mishmeret-layla",
-      "name": "משמרת לילה",
-      "desc": "משחק יריות על מסילה בתלת־ממד, ישר בדפדפן",
-      "category": "פלטפורמה ופעולה",
-      "status": "ready",
-      "platforms": [
-        "browser"
-      ],
-      "type": "play",
-      "url": "https://israelb014.github.io/mishmeret-layla/",
-      "repoUrl": "https://github.com/israelb014/mishmeret-layla",
-      "releaseUrl": null,
-      "image": "images/mishmeret-layla.webp",
-      "updated": "2026-11-02",
-      "imageStamp": "2026-11-02T00:38:48Z"
     },
     {
       "repo": "slideAclaude",
@@ -334,6 +354,23 @@
       "imageStamp": "site:14a56a9d3dba"
     },
     {
+      "repo": "hamoshav",
+      "name": "המושב",
+      "desc": "משחק חווה איזומטרי: שותלים, משקים, קוצרים ומוכרים בשוק",
+      "category": "סימולציה",
+      "status": "wip",
+      "platforms": [
+        "browser"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/hamoshav/",
+      "repoUrl": "https://github.com/israelb014/hamoshav",
+      "releaseUrl": null,
+      "image": "images/hamoshav.webp",
+      "updated": "2026-12-19",
+      "imageStamp": "2026-12-19T12:54:19Z"
+    },
+    {
       "repo": "sulam-milim",
       "name": "סולם מילים",
       "desc": "מחליפים אות אחת בכל צעד ומטפסים ממילה למילה עד המטרה",
@@ -350,8 +387,8 @@
       "repoUrl": "https://github.com/israelb014/sulam-milim",
       "releaseUrl": "https://github.com/israelb014/sulam-milim/releases/tag/v1.4.0",
       "image": "images/sulam-milim.webp",
-      "updated": "2026-12-14",
-      "imageStamp": "2026-12-14T21:13:36Z"
+      "updated": "2026-12-19",
+      "imageStamp": "2026-12-19T12:57:52Z"
     },
     {
       "repo": "beit-hamischakim",
@@ -368,10 +405,47 @@
       "type": "play",
       "url": "https://israelb014.github.io/beit-hamischakim/",
       "repoUrl": "https://github.com/israelb014/beit-hamischakim",
-      "releaseUrl": "https://github.com/israelb014/beit-hamischakim/releases/tag/v1.0.0",
+      "releaseUrl": "https://github.com/israelb014/beit-hamischakim/releases/tag/v1.0.1",
       "image": "images/beit-hamischakim.webp",
-      "updated": "2026-12-14",
-      "imageStamp": "2026-12-14T21:12:57Z"
+      "updated": "2026-12-19",
+      "imageStamp": "2026-12-19T10:58:37Z"
+    },
+    {
+      "repo": "dorak",
+      "name": "דוראק",
+      "desc": "משחק הקלפים הרוסי הקלאסי, אחד על אחד מול המחשב",
+      "category": "קלפים ולוח",
+      "status": "wip",
+      "platforms": [
+        "browser"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/dorak/",
+      "repoUrl": "https://github.com/israelb014/dorak",
+      "releaseUrl": null,
+      "image": "images/dorak.webp",
+      "updated": "2026-12-19",
+      "imageStamp": "2026-12-19T12:54:14Z"
+    },
+    {
+      "repo": "shover-kirot",
+      "name": "שובר קירות",
+      "desc": "שובר לבנים: 4 עולמות ו-40 שלבים, לבנים נפיצות, 8 שדרוגים, כדור אש ולייזרים",
+      "category": "קלפים ולוח",
+      "status": "wip",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/shover-kirot/",
+      "repoUrl": "https://github.com/israelb014/shover-kirot",
+      "releaseUrl": "https://github.com/israelb014/shover-kirot/releases/tag/v1.0.0",
+      "image": "images/shover-kirot.webp",
+      "updated": "2026-12-19",
+      "imageStamp": "2026-12-19T09:08:47Z"
     },
     {
       "repo": "mishmeret-layla-pc",
@@ -525,40 +599,6 @@
       "imageStamp": "2026-11-28T12:02:27Z"
     },
     {
-      "repo": "hamoshav",
-      "name": "המושב",
-      "desc": "משחק חווה איזומטרי: שותלים, משקים, קוצרים ומוכרים בשוק",
-      "category": "סימולציה",
-      "status": "wip",
-      "platforms": [
-        "browser"
-      ],
-      "type": "play",
-      "url": "https://israelb014.github.io/hamoshav/",
-      "repoUrl": "https://github.com/israelb014/hamoshav",
-      "releaseUrl": null,
-      "image": "images/hamoshav.webp",
-      "updated": "2026-11-22",
-      "imageStamp": "2026-11-22T11:27:58Z"
-    },
-    {
-      "repo": "dorak",
-      "name": "דוראק",
-      "desc": "משחק הקלפים הרוסי הקלאסי, אחד על אחד מול המחשב",
-      "category": "קלפים ולוח",
-      "status": "wip",
-      "platforms": [
-        "browser"
-      ],
-      "type": "play",
-      "url": "https://israelb014.github.io/dorak/",
-      "repoUrl": "https://github.com/israelb014/dorak",
-      "releaseUrl": null,
-      "image": "images/dorak.webp",
-      "updated": "2026-09-15",
-      "imageStamp": "2026-09-15T08:31:07Z"
-    },
-    {
       "repo": "tech-ninja",
       "name": "טכנאי נינג'ה",
       "desc": "עוד משחק בסדרת הטכנאי – הגרסה לדפדפן עוד לא עלתה לאתר",
@@ -570,7 +610,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/tech-ninja.webp",
-      "updated": "2026-12-19",
+      "updated": "2026-12-20",
       "imageStamp": "soon"
     },
     {
@@ -585,7 +625,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/super-technai.webp",
-      "updated": "2026-12-19",
+      "updated": "2026-12-20",
       "imageStamp": "soon"
     }
   ],
