@@ -16,6 +16,26 @@
   "count": 33,
   "games": [
     {
+      "repo": "merotz-wiki",
+      "name": "מרוץ ויקי",
+      "desc": "מרוץ בין ערכים בוויקיפדיה העברית, רק דרך הקישורים שבתוך הערך",
+      "category": "חשיבה ומילים",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/merotz-wiki/",
+      "repoUrl": "https://github.com/israelb014/merotz-wiki",
+      "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.4",
+      "image": "images/merotz-wiki.webp",
+      "updated": "2026-12-21",
+      "imageStamp": "2026-12-21T00:34:10Z"
+    },
+    {
       "repo": "hatzava-hakatan",
       "name": "הצבא הקטן",
       "desc": "מגייסים חיילים ויוצאים למסע של 48 שלבים עד הקרב מול שר השדים",
@@ -54,26 +74,6 @@
       "image": "images/mitbach-balagan.webp",
       "updated": "2026-12-19",
       "imageStamp": "2026-12-19T10:45:51Z"
-    },
-    {
-      "repo": "merotz-wiki",
-      "name": "מרוץ ויקי",
-      "desc": "מרוץ בין ערכים בוויקיפדיה העברית, רק דרך הקישורים שבתוך הערך",
-      "category": "חשיבה ומילים",
-      "status": "ready",
-      "platforms": [
-        "browser",
-        "android",
-        "windows",
-        "linux"
-      ],
-      "type": "play",
-      "url": "https://israelb014.github.io/merotz-wiki/",
-      "repoUrl": "https://github.com/israelb014/merotz-wiki",
-      "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.4",
-      "image": "images/merotz-wiki.webp",
-      "updated": "2026-12-19",
-      "imageStamp": "2026-12-19T23:56:56Z"
     },
     {
       "repo": "mishmeret-layla",
@@ -610,7 +610,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/tech-ninja.webp",
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "imageStamp": "soon"
     },
     {
@@ -625,7 +625,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/super-technai.webp",
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "imageStamp": "soon"
     }
   ],
