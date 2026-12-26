@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IB Games</title>
+<meta name="description" content="כל המשחקים של ישראל בורוכוב במקום אחד: משחקים בעברית, חינם, לשחק בדפדפן או להוריד לאנדרואיד ולמחשב.">
+<meta name="theme-color" content="#0b0a16">
+<link rel="canonical" href="https://israelb014.github.io/ibgames/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="IB Games">
+<meta property="og:title" content="IB Games – משחקים בעברית, בחינם">
+<meta property="og:description" content="פלטפורמה, חשיבה, משחקי ילדים ומשחקים עם חברים. לשחק בדפדפן או להוריד לאנדרואיד ולמחשב.">
+<meta property="og:url" content="https://israelb014.github.io/ibgames/">
+<meta property="og:image" content="https://israelb014.github.io/ibgames/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IB Games – קולאז' של משחקים">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IB Games – משחקים בעברית, בחינם">
+<meta name="twitter:image" content="https://israelb014.github.io/ibgames/images/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a16; --surface:#15132a; --surface-2:#1d1a38; --line:rgba(255,255,255,.08);
+  --text:#f4f2ff; --muted:#a29fc2; --accent:#ff4f7b; --accent-2:#ffb340;
+  --r:16px; --ease:cubic-bezier(.2,.8,.2,1);
+  --pad:18px; --cw:62vw; --gap:12px;
+}
+@media(min-width:700px){:root{--cw:280px;--gap:16px;--pad:28px}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Heebo,system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20vh -20vw auto;height:90vh;pointer-events:none;z-index:-1;
+  background:radial-gradient(40% 50% at 75% 20%,rgba(255,79,123,.20),transparent 70%),
+             radial-gradient(35% 45% at 20% 10%,rgba(110,90,255,.22),transparent 70%),
+             radial-gradient(30% 40% at 50% 70%,rgba(255,179,64,.07),transparent 70%)}
+body.locked{overflow:hidden}
+svg{display:block}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  background:rgba(11,10,22,.72);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;
+  box-shadow:0 8px 24px rgba(255,79,123,.35)}
+.mark svg{width:26px;height:26px}
+.logo b{font-size:22px;font-weight:900;letter-spacing:-.5px;direction:ltr}
+.search{flex:1;max-width:520px;margin-inline-start:auto;position:relative}
+.search input{width:100%;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);
+  font:500 16px Heebo,sans-serif;padding:0 44px 0 16px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{border-color:rgba(255,79,123,.6);box-shadow:0 0 0 4px rgba(255,79,123,.15);background:var(--surface-2)}
+.search svg{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted);pointer-events:none}
+.search input::-webkit-search-cancel-button{filter:invert(1) opacity(.5)}
+
+/* hero (one compact line on a phone) */
+.hero{padding-top:12px;padding-bottom:6px}
+.hero h1{margin:0;font-size:clamp(21px,5.6vw,44px);font-weight:900;line-height:1.1;letter-spacing:-.6px}
+.hero h1 span{background:linear-gradient(90deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:4px 0 0;color:var(--muted);font-size:clamp(14px,3.4vw,17px);font-weight:500}
+@media(max-width:699px){.hero p{display:none}}
+@media(min-width:700px){.hero{padding-top:30px;padding-bottom:6px}}
+
+/* rows */
+#rows{padding:0 0 10px}
+.row{position:relative;margin-top:8px;opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.row.in{opacity:1;transform:none}
+@media(min-width:700px){.row{margin-top:26px}}
+.row-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 var(--pad);max-width:1440px;margin:0 auto 2px}
+.row-head h2{margin:0;display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900;letter-spacing:-.2px;line-height:1.2}
+.row-head h2 svg{width:19px;height:19px;color:var(--accent-2)}
+.row-head h2 .n{font-size:13px;font-weight:800;color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.all{flex-shrink:0;border:0;background:none;color:var(--accent-2);font:800 15px Heebo,sans-serif;cursor:pointer;padding:6px 2px;border-radius:8px}
+.all:hover{color:#ffd08a}
+.all:focus-visible{outline:2px solid rgba(255,179,64,.7);outline-offset:2px}
+@media(min-width:700px){.row-head h2{font-size:23px}.row-head h2 svg{width:22px;height:22px}}
+.track-wrap{position:relative;max-width:1440px;margin:0 auto}
+.track{display:flex;gap:var(--gap);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);
+  padding:6px var(--pad) 8px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.track .card{flex:0 0 var(--cw);scroll-snap-align:start}
+.arrow{position:absolute;top:calc(6px + var(--cw) * 9 / 32);transform:translateY(-50%) scale(.9);z-index:6;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.16);background:rgba(21,19,42,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;
+  display:none;place-items:center;cursor:pointer;opacity:0;transition:opacity .25s,transform .25s var(--ease),background .2s;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.arrow svg{width:22px;height:22px}
+.arrow:hover{background:var(--surface-2);transform:translateY(-50%) scale(1.04)}
+.arrow.prev{right:10px}.arrow.next{left:10px}
+@media(hover:hover) and (pointer:fine){
+  .arrow{display:grid}
+  .track-wrap:hover .arrow:not([hidden]){opacity:1;transform:translateY(-50%) scale(1)}
+}
+.arrow[hidden]{display:none!important}
+
+/* card */
+.card{position:relative;display:block;text-decoration:none;color:inherit;border-radius:var(--r);outline:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+  transition:transform .35s var(--ease)}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;isolation:isolate;
+  background:linear-gradient(100deg,#15132a 30%,#221f42 50%,#15132a 70%) 0 0/300% 100%;animation:shimmer 1.4s linear infinite;
+  box-shadow:0 0 0 1px var(--line);transition:box-shadow .35s var(--ease)}
+.thumb.done{animation:none;background:#0f0d20}
+@keyframes shimmer{to{background-position:-150% 0}}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .45s,transform .6s var(--ease)}
+.thumb img.ok{opacity:1}
+.card:hover,.card:focus-visible{transform:translateY(-4px)}
+.card:hover .thumb,.card:focus-visible .thumb{box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.18)}
+.card:hover .thumb img{transform:scale(1.04)}
+.card:focus-visible .thumb{outline:3px solid rgba(255,79,123,.7);outline-offset:2px}
+.card:active{transform:scale(.98)}
+.name{margin:6px 2px 0;font-size:16px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{margin:2px 2px 0;display:flex;align-items:center;gap:5px;color:var(--muted);font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden}
+.meta svg{width:14px;height:14px;flex-shrink:0}
+.meta .dot{opacity:.5;flex-shrink:0}
+.meta .cat{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.meta .stt{flex-shrink:0}
+.meta .st-wip{color:#ffae2b}.meta .st-soon{color:#9aa6d1}
+@media(min-width:700px){.name{font-size:17px}}
+
+/* status ribbons (top-left corner of the image) */
+.ribbon{position:absolute;top:0;left:0;width:96px;height:96px;overflow:hidden;z-index:3;pointer-events:none}
+.ribbon span{position:absolute;top:19px;left:-34px;width:136px;transform:rotate(-45deg);text-align:center;
+  font:900 12px/1 Heebo,sans-serif;letter-spacing:.3px;color:#fff;padding:6px 0;
+  box-shadow:0 3px 10px rgba(0,0,0,.35);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.r-wip span{background:linear-gradient(90deg,#ffae2b,#ff7a00);color:#2b1300;text-shadow:none}
+.r-soon span{background:linear-gradient(90deg,#6b7cb0,#4a5985)}
+.card.s-wip .thumb img.ok{opacity:.85}
+.card.s-soon{cursor:default}
+.card.s-soon .thumb img{filter:grayscale(1) brightness(.55)}
+.card.s-soon:hover,.card.s-soon:focus-visible{transform:none}
+.card.s-soon:hover .thumb{box-shadow:0 0 0 1px var(--line)}
+.card.s-soon:hover .thumb img{transform:none}
+.card.s-soon .name{opacity:.7}
+
+/* compact grid (search results + "הכל") */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:8px 0 30px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1300px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.grid .card{opacity:0;animation:in .5s var(--ease) forwards;animation-delay:calc(var(--i) * 30ms)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.grid .ribbon{transform:scale(.85);transform-origin:0 0}
+#results{display:none}
+body.searching #rows,body.searching .hero{display:none}
+body.searching #results{display:block}
+.results-head{margin:18px 0 4px;font-size:15px;font-weight:700;color:var(--muted)}
+
+/* category view */
+#catView{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;
+  opacity:0;visibility:hidden;transform:translateX(-24px);transition:opacity .3s var(--ease),transform .35s var(--ease),visibility 0s .35s}
+#catView.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s var(--ease),transform .35s var(--ease)}
+.cv-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;height:64px;background:rgba(11,10,22,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.back{width:44px;height:44px;flex-shrink:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.back:hover{background:var(--surface-2)}
+.back svg{width:22px;height:22px}
+.cv-bar h2{margin:0;font-size:21px;font-weight:900;display:flex;align-items:center;gap:8px}
+.cv-bar h2 svg{width:21px;height:21px;color:var(--accent-2)}
+.cv-bar .n{font-size:14px;font-weight:700;color:var(--muted)}
+
+/* popup (long-press / hover) */
+#pop{position:fixed;z-index:60;width:min(340px,calc(100vw - 24px));background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid rgba(255,255,255,.14);
+  border-radius:18px;padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:scale(.94);transform-origin:var(--ox,50%) var(--oy,0);
+  transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s}
+#pop.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s var(--ease)}
+#pop .thumb{animation:none}
+#pop h3{margin:10px 4px 0;font-size:19px;font-weight:900;line-height:1.2}
+#pop p{margin:4px 4px 0;color:var(--muted);font-size:14.5px;font-weight:500;line-height:1.45}
+.pop-plats{display:flex;gap:6px;margin:10px 4px 0}
+.plat{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#d6d3f0}
+.plat svg{width:15px;height:15px}
+.pop-btns{display:flex;gap:8px;margin:12px 2px 2px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;font-weight:900;font-size:16px;color:#fff;text-decoration:none;
+  background:linear-gradient(135deg,var(--accent),#ff7a59);box-shadow:0 8px 22px rgba(255,79,123,.35);transition:transform .2s var(--ease),filter .2s}
+.btn:hover{transform:scale(1.03);filter:brightness(1.08)}
+.btn.dl{background:linear-gradient(135deg,#6a5cff,#28a8ff);box-shadow:0 8px 22px rgba(90,110,255,.35)}
+.btn svg{width:17px;height:17px}
+.soon-note{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;color:#9aa6d1;font-weight:800;font-size:15px;border:1px dashed rgba(154,166,209,.4);border-radius:999px}
+.soon-note svg{width:18px;height:18px}
+#scrim{position:fixed;inset:0;z-index:55;background:rgba(5,4,12,.55);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+#scrim.open{opacity:1;visibility:visible;transition:opacity .2s}
+
+.empty{display:none;text-align:center;padding:50px 20px;color:var(--muted)}
+.empty svg{width:56px;height:56px;margin:0 auto 14px;opacity:.6}
+.empty b{display:block;color:var(--text);font-size:22px;font-weight:900;margin-bottom:4px}
+
+footer{border-top:1px solid var(--line);padding:18px 0 calc(18px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px;font-weight:500}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
+footer a{color:var(--text);font-weight:700;text-decoration:none}
+footer a:hover{color:var(--accent-2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* "הכל במסך אחד": every game on one screen, no scrolling (sizes come from layoutHome) */
+.viewbtn{flex-shrink:0;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;
+  transition:background .2s,border-color .2s,box-shadow .2s,transform .15s}
+.viewbtn svg{width:21px;height:21px}
+.viewbtn:hover{background:var(--surface-2)}
+.viewbtn:active{transform:scale(.94)}
+.viewbtn[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent),#ff7a59);border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(255,79,123,.35)}
+.viewbtn:focus-visible{outline:3px solid rgba(255,79,123,.6);outline-offset:2px}
+#home{position:fixed;left:0;right:0;bottom:0;top:var(--hh,64px);overflow:hidden;display:none;z-index:5;padding:var(--hp,10px)}
+body.homeview{overflow:hidden}
+body.homeview main,body.homeview footer{display:none}
+body.homeview #home{display:grid;place-content:center}
+#homeGrid{display:grid;grid-template-columns:repeat(var(--c,4),var(--s,80px));gap:var(--g,10px);justify-content:center;align-content:center}
+.tile{width:var(--s)}
+.tile .thumb{aspect-ratio:1/1;width:var(--s);height:var(--s);border-radius:min(calc(var(--s) * .22),30px)}
+.tile .name{margin:var(--nm,4px) 0 0;font-size:var(--f,12px);line-height:1.35;height:calc(var(--f,12px) * 1.35);font-weight:700;text-align:center}
+#home.noname .tile .name{display:none}
+.tile .ribbon{transform:scale(var(--rs,.6));transform-origin:0 0}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px) scale(1.03)}
+#homeGrid .tile{opacity:0;animation:in .45s var(--ease) forwards;animation-delay:calc(var(--i) * 12ms)}
+#homeEmpty{display:none;text-align:center;color:var(--muted)}
+#homeEmpty b{display:block;color:var(--text);font-size:22px;font-weight:900;margin-bottom:4px}
+#home.empty #homeEmpty{display:block}
+#home.empty #homeGrid{display:none}
+
+@media(max-width:520px){
+  .logo b{display:none}
+  .bar{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.row,.grid .card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="./" aria-label="IB Games – דף הבית">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".9" fill="#fff"/><circle cx="17.8" cy="13.6" r=".9" fill="#fff"/></svg></span>
+      <b>IB Games</b>
+    </a>
+    <label class="search">
+      <span class="sr">חיפוש משחק</span>
+      <input id="q" type="search" placeholder="חפשו משחק…" autocomplete="off" enterkeyhint="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </label>
+    <button class="viewbtn" id="viewBtn" type="button" aria-pressed="false" aria-label="הכל במסך אחד" title="הכל במסך אחד"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1.4"/><rect x="9.5" y="3" width="5" height="5" rx="1.4"/><rect x="16" y="3" width="5" height="5" rx="1.4"/><rect x="3" y="9.5" width="5" height="5" rx="1.4"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.4"/><rect x="16" y="9.5" width="5" height="5" rx="1.4"/><rect x="3" y="16" width="5" height="5" rx="1.4"/><rect x="9.5" y="16" width="5" height="5" rx="1.4"/><rect x="16" y="16" width="5" height="5" rx="1.4"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>משחקים בעברית, <span>בחינם ובלי פרסומות</span></h1>
+    <p id="tagline">לוחצים ומשחקים בדפדפן, או מורידים לאנדרואיד ולמחשב.</p>
+  </section>
+  <div id="rows" aria-live="polite"></div>
+  <section id="results" class="wrap" aria-live="polite">
+    <div class="results-head" id="resultsHead"></div>
+    <div class="grid" id="resultsGrid"></div>
+    <div class="empty" id="empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 9.5h.01M13.5 9.5h.01M8.5 13.5c1.5-1 3.5-1 5 0"/></svg>
+      <b>לא מצאנו משחק כזה</b>נסו מילה אחרת
+    </div>
+  </section>
+</main>
+
+<section id="home" aria-label="הכל במסך אחד" aria-live="polite">
+  <div id="homeGrid"></div>
+  <div id="homeEmpty"><b>לא מצאנו משחק כזה</b>נסו מילה אחרת</div>
+</section>
+
+<section id="catView" role="dialog" aria-modal="true" aria-labelledby="cvTitle" aria-hidden="true">
+  <div class="cv-bar"><div class="wrap" style="display:flex;align-items:center;gap:12px;width:100%">
+    <button class="back" id="cvBack" type="button" aria-label="חזרה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    <h2 id="cvTitle"></h2><span class="n" id="cvCount"></span>
+  </div></div>
+  <div class="wrap"><div class="grid" id="cvGrid"></div></div>
+</section>
+
+<div id="scrim"></div>
+<div id="pop" role="dialog" aria-label="פרטי המשחק"></div>
+
+<footer>
+  <div class="wrap">
+    <span>נבנה ע״י ישראל בורוכוב · <a href="https://ib-fix.com" target="_blank" rel="noopener">ib-fix.com</a></span>
+    <span id="count"></span>
+  </div>
+</footer>
+
+<script>
+const I = {
+  new:'<path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/>',
+  'פלטפורמה ופעולה':'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  'משחקי ילדים':'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+  'חשיבה ומילים':'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  'משחקים עם חברים':'<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M15 20a4.5 4.5 0 0 1 6-4.2"/>',
+  'סימולציה':'<path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5M3 18l9 5 9-5"/>',
+  'קלפים ולוח':'<rect x="3" y="5" width="11" height="15" rx="2"/><path d="M14 7.5 19.5 9a1.5 1.5 0 0 1 1 1.8L17.6 20"/>',
+  all:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+  play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/>',
+  download:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
+  soon:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>',
+  right:'<path d="m9 6 6 6-6 6"/>', left:'<path d="m15 6-6 6 6 6"/>'
+};
+const P = {
+  browser:['דפדפן','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.6 5.7 3.6 9s-1.1 6.3-3.6 9c-2.5-2.7-3.6-5.7-3.6-9S9.5 5.7 12 3z"/>'],
+  android:['אנדרואיד','<path d="M5 17V11a7 7 0 0 1 14 0v6a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM5 13h14M7.5 5.5 6 3.5M16.5 5.5 18 3.5"/><circle cx="9.5" cy="9.5" r=".8" fill="currentColor"/><circle cx="14.5" cy="9.5" r=".8" fill="currentColor"/>'],
+  windows:['ווינדוס','<path d="M3.5 5.5 10.5 4.5v7h-7zM12.5 4.2 20.5 3v8.5h-8zM3.5 12.5h7v7l-7-1zM12.5 12.5h8V21l-8-1.2z" fill="currentColor" stroke="none"/>'],
+  linux:['לינוקס','<path d="M12 3c-2.2 0-3.4 1.8-3.4 4.2 0 1.6-.6 2.6-1.6 4C5.8 12.9 5 14.6 5 16.5c0 1 .3 1.8.9 2.4M12 3c2.2 0 3.4 1.8 3.4 4.2 0 1.6.6 2.6 1.6 4 1.2 1.7 2 3.4 2 5.3 0 1-.3 1.8-.9 2.4"/><path d="M8.5 20.5c-1.3.4-2.8.2-3.3-.8-.4-.8.4-1.7 1.6-1.6 1.1.1 1.9 1.3 1.7 2.4zM15.5 20.5c1.3.4 2.8.2 3.3-.8.4-.8-.4-1.7-1.6-1.6-1.1.1-1.9 1.3-1.7 2.4zM8.5 20.5h7"/><circle cx="10.6" cy="7.6" r=".7" fill="currentColor"/><circle cx="13.4" cy="7.6" r=".7" fill="currentColor"/><path d="M11 9.8h2l-1 1.1z" fill="currentColor"/>']
+};
+const svg = (p, sw = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = (s) => String(s || '').toLowerCase().replace(/[֑-ׇ]/g, '').replace(/[״"׳'־–-]/g, ' ').replace(/\s+/g, ' ').trim();
+const $ = (id) => document.getElementById(id);
+
+const RANK = { ready: 0, wip: 1, soon: 2 };
+const ST_LABEL = { wip: 'בבנייה', soon: 'בקרוב' };
+const statusOf = (g) => (RANK[g.status] != null ? g.status : 'ready');
+const isSoon = (g) => statusOf(g) === 'soon' || !g.url;
+const NEW_COUNT = 10;
+const state = { games: [], cats: [], q: new URLSearchParams(location.search).get('q') || '' };
+$('q').value = state.q;
+
+// ready → wip → soon, browser games first, then by name
+const byStatus = (a, b) => RANK[statusOf(a)] - RANK[statusOf(b)] || (a.type === b.type ? 0 : a.type === 'play' ? -1 : 1) || a.name.localeCompare(b.name, 'he');
+
+function statusText(g) {
+  const st = statusOf(g);
+  if (st !== 'ready') return `<span class="st-${st}">${ST_LABEL[st]}</span>`;
+  return g.type === 'play' ? 'בדפדפן' : 'להורדה';
+}
+
+function card(g, i, eager) {
+  const st = statusOf(g), soon = isSoon(g), play = g.type === 'play';
+  const ribbon = st === 'ready' ? '' : `<span class="ribbon r-${st}"><span>${ST_LABEL[st]}</span></span>`;
+  const inner = `<div class="thumb">${ribbon}<img src="${esc(g.image)}" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async" width="1280" height="720"></div>
+    <div class="name">${esc(g.name)}</div>
+    <div class="meta">${svg(I[g.category] || I.all, 2)}<span class="cat">${esc(g.category)}</span><span class="dot">·</span><span class="stt">${statusText(g)}</span></div>`;
+  const data = `data-repo="${esc(g.repo)}" style="--i:${i}"`;
+  if (soon) return `<div class="card s-soon" ${data} tabindex="0" aria-disabled="true" aria-label="${esc(g.name)} – בקרוב">${inner}</div>`;
+  const label = `${g.name} – ${play ? 'שחק בדפדפן' : 'הורד'}${st === 'wip' ? ' (בבנייה)' : ''}`;
+  return `<a class="card s-${st}" ${data} href="${esc(g.url)}" target="_blank" rel="noopener" aria-label="${esc(label)}">${inner}</a>`;
+}
+
+function rowsModel() {
+  const live = state.games.filter((g) => !isSoon(g));
+  const newest = live.slice().sort((a, b) => (b.updated || '').localeCompare(a.updated || '') || byStatus(a, b)).slice(0, NEW_COUNT);
+  const rows = [{ id: 'new', title: 'חדשים', icon: I.new, games: newest }];
+  for (const c of state.cats) {
+    const list = state.games.filter((g) => g.category === c).sort(byStatus);
+    if (list.length) rows.push({ id: c, title: c, icon: I[c] || I.all, games: list });
+  }
+  return rows;
+}
+
+function renderRows() {
+  const rows = rowsModel();
+  $('rows').innerHTML = rows.map((r, ri) => `
+    <section class="row" data-row="${esc(r.id)}" aria-label="${esc(r.title)}">
+      <div class="row-head"><h2>${svg(r.icon)}${esc(r.title)}<span class="n">${r.games.length}</span></h2>
+        <button class="all" type="button" data-cat="${esc(r.id)}" aria-label="הכל: ${esc(r.title)}">הכל ›</button></div>
+      <div class="track-wrap">
+        <button class="arrow prev" type="button" tabindex="-1" aria-label="הקודמים" hidden>${svg(I.right, 2.4)}</button>
+        <div class="track">${r.games.map((g, i) => card(g, i, ri < 3 && i < 3)).join('')}</div>
+        <button class="arrow next" type="button" tabindex="-1" aria-label="הבאים">${svg(I.left, 2.4)}</button>
+      </div>
+    </section>`).join('');
+  wireImages($('rows'));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('.row').forEach((r, i) => { r.style.transitionDelay = `${Math.min(i, 4) * 70}ms`; io.observe(r); });
+  document.querySelectorAll('.track').forEach((t) => { t.addEventListener('scroll', () => arrows(t), { passive: true }); arrows(t); });
+}
+
+// RTL: scrollLeft is 0 at the start (right edge) and negative towards the end
+function arrows(t) {
+  const max = t.scrollWidth - t.clientWidth, pos = Math.abs(t.scrollLeft);
+  const w = t.parentElement;
+  w.querySelector('.prev').hidden = pos < 4;
+  w.querySelector('.next').hidden = pos > max - 4;
+}
+$('rows').addEventListener('click', (e) => {
+  const a = e.target.closest('.arrow');
+  if (a) {
+    const t = a.parentElement.querySelector('.track'), step = t.clientWidth * 0.85;
+    t.scrollBy({ left: a.classList.contains('next') ? -step : step, behavior: 'smooth' });
+    return;
+  }
+  const all = e.target.closest('.all');
+  if (all) location.hash = 'cat=' + encodeURIComponent(all.dataset.cat);
+});
+
+function wireImages(root) {
+  root.querySelectorAll('.thumb img').forEach((img) => {
+    const done = () => { img.classList.add('ok'); img.parentElement.classList.add('done'); };
+    if (img.complete && img.naturalWidth) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }
+  });
+}
+
+function gridInto(el, list) {
+  el.innerHTML = list.map((g, i) => card(g, i, i < 10)).join('');
+  wireImages(el);
+}
+
+// search: rows are replaced by one compact grid
+function renderSearch() {
+  const q = norm(state.q);
+  if (document.body.classList.contains('homeview')) { document.body.classList.remove('searching'); renderHome(); return; }
+  document.body.classList.toggle('searching', !!q);
+  if (!q) return;
+  const list = state.games.filter((g) => norm(`${g.name} ${g.desc} ${g.category} ${g.repo}`).includes(q)).sort(byStatus);
+  gridInto($('resultsGrid'), list);
+  $('resultsHead').textContent = list.length ? `${list.length} תוצאות ל„${state.q.trim()}”` : '';
+  $('empty').style.display = list.length ? 'none' : 'block';
+}
+$('q').addEventListener('input', (e) => {
+  state.q = e.target.value; renderSearch();
+  const u = new URL(location.href); if (state.q) u.searchParams.set('q', state.q); else u.searchParams.delete('q');
+  history.replaceState(history.state, '', u);
+  if (!state.q) window.scrollTo(0, 0);
+});
+
+// "הכל" → full-screen category view, driven by the URL hash (#cat=...) so Back closes it
+function route() {
+  const m = location.hash.match(/^#cat=(.+)$/);
+  const cv = $('catView');
+  closePop();
+  setHome(location.hash === '#all');
+  if (!m || !state.games.length) { cv.classList.remove('open'); cv.setAttribute('aria-hidden', 'true'); document.body.classList.remove('locked'); return; }
+  const id = decodeURIComponent(m[1]);
+  const row = rowsModel().find((r) => r.id === id);
+  if (!row) { history.replaceState(null, '', location.pathname + location.search); return route(); }
+  $('cvTitle').innerHTML = svg(row.icon) + esc(row.title);
+  $('cvCount').textContent = `${row.games.length} משחקים`;
+  gridInto($('cvGrid'), row.games);
+  cv.scrollTop = 0;
+  cv.classList.add('open'); cv.setAttribute('aria-hidden', 'false'); document.body.classList.add('locked');
+  setTimeout(() => $('cvBack').focus({ preventScroll: true }), 50);
+}
+window.addEventListener('hashchange', route);
+$('cvBack').addEventListener('click', () => {
+  if (history.state?.ibCat) history.back(); else { history.replaceState(null, '', location.pathname + location.search); route(); }
+});
+// mark entries we pushed so the back button knows it can use history.back()
+window.addEventListener('hashchange', () => {
+  if (/^#cat=/.test(location.hash) && !history.state?.ibCat) history.replaceState({ ibCat: true }, '', location.href);
+  if (location.hash === '#all' && !history.state?.ibAll) history.replaceState({ ibAll: true }, '', location.href);
+});
+
+// ---------- "הכל במסך אחד" ----------
+const VIEW_KEY = 'ibgames.view';
+const remember = (v) => { try { localStorage.setItem(VIEW_KEY, v); } catch {} };
+const homeEl = $('home');
+let homeKey = '';
+function setHome(on) {
+  const was = document.body.classList.contains('homeview');
+  document.body.classList.toggle('homeview', on);
+  $('viewBtn').setAttribute('aria-pressed', String(on));
+  if (!location.hash || on) remember(on ? 'all' : 'rows');
+  if (on && !was) { homeKey = ''; renderHome(); window.scrollTo(0, 0); }
+  if (!on && was) renderSearch();
+}
+$('viewBtn').addEventListener('click', () => {
+  if (document.body.classList.contains('homeview')) {
+    remember('rows');
+    if (history.state?.ibAll) history.back();
+    else { history.replaceState(null, '', location.pathname + location.search); route(); }
+  } else location.hash = 'all';
+});
+
+function tile(g, i) {
+  const st = statusOf(g), soon = isSoon(g), play = g.type === 'play';
+  const ribbon = st === 'ready' ? '' : `<span class="ribbon r-${st}"><span>${ST_LABEL[st]}</span></span>`;
+  const inner = `<div class="thumb">${ribbon}<img src="${esc(g.image)}" alt="" decoding="async" width="1280" height="720"></div><div class="name">${esc(g.name)}</div>`;
+  const data = `data-repo="${esc(g.repo)}" style="--i:${i}" title="${esc(g.name)}"`;
+  if (soon) return `<div class="card tile s-soon" ${data} tabindex="0" aria-disabled="true" aria-label="${esc(g.name)} – בקרוב">${inner}</div>`;
+  return `<a class="card tile s-${st}" ${data} href="${esc(g.url)}" target="_blank" rel="noopener" aria-label="${esc(`${g.name} – ${play ? 'שחק בדפדפן' : 'הורד'}${st === 'wip' ? ' (בבנייה)' : ''}`)}">${inner}</a>`;
+}
+function homeList() {
+  const q = norm(state.q);
+  const list = state.games.slice().sort(byStatus);
+  return q ? list.filter((g) => norm(`${g.name} ${g.desc} ${g.category} ${g.repo}`).includes(q)) : list;
+}
+function renderHome() {
+  if (!document.body.classList.contains('homeview') || !state.games.length) return;
+  const list = homeList(), key = list.map((g) => g.repo).join('|');
+  homeEl.classList.toggle('empty', !list.length);
+  if (key !== homeKey) { homeKey = key; $('homeGrid').innerHTML = list.map(tile).join(''); wireImages($('homeGrid')); }
+  layoutHome();
+}
+// pick columns / tile size so every tile (and its name) fits inside the visible area, with even gaps
+function layoutHome() {
+  if (!document.body.classList.contains('homeview')) return;
+  const n = $('homeGrid').children.length; if (!n) return;
+  const hh = Math.ceil(document.querySelector('header').getBoundingClientRect().bottom);
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const pad = vw < 700 ? 10 : 22;
+  homeEl.style.setProperty('--hh', `${hh}px`); homeEl.style.setProperty('--hp', `${pad}px`);
+  const W = vw - pad * 2, H = vh - hh - pad * 2;
+  const g = Math.round(Math.max(6, Math.min(18, Math.sqrt((W * H) / n) * 0.07)));
+  const NM = 4, LH = 1.35, MAXS = vw < 700 ? 170 : 230;
+  const label = (s) => { const f = Math.min(14, s * 0.15); return f >= 9 ? Math.ceil(f * LH) + NM : 0; };
+  let best = null;
+  for (let c = 1; c <= n; c++) {
+    const r = Math.ceil(n / c);
+    const sw = (W - (c - 1) * g) / c, cellH = (H - (r - 1) * g) / r;
+    if (sw <= 0 || cellH <= 0) continue;
+    // largest square whose name still fits under it; below a 9px name, drop names and use the whole cell
+    let s = Math.min(sw, cellH);
+    while (s > 1 && s + label(s) > cellH) s -= 0.5;
+    const names = label(s) > 0;
+    if (!names) s = Math.min(sw, cellH);
+    s = Math.floor(Math.min(s, MAXS));
+    const cand = { c, r, s, names, waste: c * r - n };
+    // names stay as long as any layout can show them at 9px or more; then the biggest tiles win
+    if (!best || (cand.names && !best.names) || (cand.names === best.names && (cand.s > best.s || (cand.s === best.s && cand.waste < best.waste)))) best = cand;
+  }
+  const f = best.names ? Math.min(14, best.s * 0.15) : 0;
+  const st = homeEl.style;
+  st.setProperty('--c', best.c); st.setProperty('--s', `${best.s}px`); st.setProperty('--g', `${g}px`);
+  st.setProperty('--f', `${f.toFixed(2)}px`); st.setProperty('--nm', `${NM}px`);
+  st.setProperty('--rs', Math.max(0.42, Math.min(1, best.s / 190)).toFixed(3));
+  homeEl.classList.toggle('noname', !best.names);
+  homeEl.dataset.layout = `${best.c}x${best.r} ${best.s}px`;
+}
+let resizeRaf = 0;
+const relayout = () => { cancelAnimationFrame(resizeRaf); resizeRaf = requestAnimationFrame(layoutHome); };
+window.addEventListener('resize', relayout);
+window.addEventListener('orientationchange', () => setTimeout(layoutHome, 250));
+window.visualViewport?.addEventListener('resize', relayout);
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if ($('pop').classList.contains('open')) closePop(); else if ($('catView').classList.contains('open')) $('cvBack').click();
+});
+
+// popup: long-press on touch, 600ms hover with a mouse
+const pop = $('pop'), scrim = $('scrim');
+let popFor = null, hoverTimer = 0, pressTimer = 0, suppressClick = false, pressStart = null;
+const gameOf = (el) => state.games.find((g) => g.repo === el.dataset.repo);
+function openPop(cardEl, touch) {
+  const g = gameOf(cardEl); if (!g) return;
+  const st = statusOf(g), soon = isSoon(g), play = g.type === 'play';
+  const dl = play ? g.releaseUrl : g.url;
+  const btns = soon ? `<span class="soon-note">${svg(I.soon)}בקרוב</span>` :
+    (play ? `<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">${svg(I.play, 2.4)}שחק</a>` : '') +
+    (dl && (!play || dl !== g.url) ? `<a class="btn dl" href="${esc(dl)}" target="_blank" rel="noopener">${svg(I.download, 2.4)}הורד</a>` : '');
+  pop.innerHTML = `<div class="thumb done">${st !== 'ready' ? `<span class="ribbon r-${st}"><span>${ST_LABEL[st]}</span></span>` : ''}<img class="ok" src="${esc(g.image)}" alt="" width="1280" height="720" ${soon ? 'style="filter:grayscale(1) brightness(.55)"' : ''}></div>
+    <h3>${esc(g.name)}</h3><p>${esc(g.desc)}</p>
+    <div class="pop-plats">${(g.platforms || []).map((p) => P[p] ? `<span class="plat" title="${P[p][0]}" aria-label="${P[p][0]}">${svg(P[p][1], 1.8)}</span>` : '').join('')}</div>
+    <div class="pop-btns">${btns}</div>`;
+  popFor = cardEl;
+  const r = cardEl.getBoundingClientRect(), pw = pop.offsetWidth || 340;
+  if (touch) {
+    pop.style.left = `${(innerWidth - Math.min(340, innerWidth - 24)) / 2}px`;
+    pop.style.top = `${Math.max(76, Math.min(innerHeight - 440, r.top - 20))}px`;
+    pop.style.setProperty('--ox', '50%'); pop.style.setProperty('--oy', '50%');
+    scrim.classList.add('open');
+  } else {
+    const left = Math.max(12, Math.min(innerWidth - pw - 12, r.left + r.width / 2 - pw / 2));
+    const below = r.top + r.height * 0.35;
+    const top = Math.max(76, Math.min(innerHeight - 420, below - 40));
+    pop.style.left = `${left}px`; pop.style.top = `${top}px`;
+    pop.style.setProperty('--ox', `${r.left + r.width / 2 - left}px`); pop.style.setProperty('--oy', '0px');
+  }
+  pop.classList.add('open');
+}
+function closePop() { pop.classList.remove('open'); scrim.classList.remove('open'); popFor = null; clearTimeout(hoverTimer); }
+scrim.addEventListener('click', closePop);
+window.addEventListener('scroll', () => { if (popFor && !scrim.classList.contains('open')) closePop(); }, { passive: true });
+document.addEventListener('scroll', (e) => { if (popFor && e.target.classList?.contains('track')) closePop(); }, { capture: true, passive: true });
+
+document.addEventListener('pointerover', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const c = e.target.closest('.card');
+  if (!c || c.closest('#pop')) return;
+  if (c === popFor) return;
+  clearTimeout(hoverTimer);
+  hoverTimer = setTimeout(() => { if (c.matches(':hover')) openPop(c, false); }, 600);
+});
+document.addEventListener('pointerout', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const c = e.target.closest('.card');
+  if (c && !c.contains(e.relatedTarget)) clearTimeout(hoverTimer);
+  if (!popFor || scrim.classList.contains('open')) return;
+  const to = e.relatedTarget;
+  if (to && (pop.contains(to) || popFor.contains(to))) return;
+  if (c === popFor || pop.contains(e.target)) setTimeout(() => { if (popFor && !pop.matches(':hover') && !popFor.matches(':hover')) closePop(); }, 120);
+});
+document.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse') return;
+  const c = e.target.closest('.card'); if (!c || c.closest('#pop')) return;
+  pressStart = { x: e.clientX, y: e.clientY }; suppressClick = false;
+  clearTimeout(pressTimer);
+  pressTimer = setTimeout(() => { suppressClick = true; navigator.vibrate?.(12); openPop(c, true); }, 500);
+});
+document.addEventListener('pointermove', (e) => {
+  if (!pressStart) return;
+  if (Math.hypot(e.clientX - pressStart.x, e.clientY - pressStart.y) > 10) { clearTimeout(pressTimer); pressStart = null; }
+});
+['pointerup', 'pointercancel'].forEach((t) => document.addEventListener(t, () => { clearTimeout(pressTimer); pressStart = null; }));
+document.addEventListener('contextmenu', (e) => { if (e.target.closest('.card')) e.preventDefault(); });
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('.card');
+  if (c && suppressClick) { e.preventDefault(); suppressClick = false; return; }
+  if (c && c.classList.contains('s-soon')) e.preventDefault();
+}, true);
+
+fetch('games.json', { cache: 'no-cache' }).then((r) => r.json()).then((data) => {
+  state.games = data.games; state.cats = data.categories;
+  const n = data.games.length;
+  $('tagline').textContent = `${n} משחקים שבניתי. לוחצים ומשחקים בדפדפן, או מורידים לאנדרואיד ולמחשב.`;
+  $('count').textContent = `${n} משחקים`;
+  let saved = null; try { saved = localStorage.getItem(VIEW_KEY); } catch {}
+  if (!location.hash && saved === 'all') history.replaceState(null, '', location.pathname + location.search + '#all');
+  renderRows(); renderSearch(); route();
+}).catch(() => { document.body.classList.add('searching'); $('empty').style.display = 'block'; });
+</script>
+</body>
+</html>
