@@ -32,8 +32,66 @@
       "repoUrl": "https://github.com/israelb014/merotz-wiki",
       "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.4",
       "image": "images/merotz-wiki.webp",
+      "updated": "2026-12-26",
+      "imageStamp": "2026-12-26T01:28:05Z"
+    },
+    {
+      "repo": "hatzava-hakatan",
+      "name": "הצבא הקטן",
+      "desc": "מגייסים חיילים ויוצאים למסע של 48 שלבים עד הקרב מול שר השדים",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/hatzava-hakatan/",
+      "repoUrl": "https://github.com/israelb014/hatzava-hakatan",
+      "releaseUrl": "https://github.com/israelb014/hatzava-hakatan/releases/tag/v1.2.2",
+      "image": "images/hatzava-hakatan.webp",
       "updated": "2026-12-25",
-      "imageStamp": "2026-12-25T01:30:56Z"
+      "imageStamp": "2026-12-25T15:04:05Z"
+    },
+    {
+      "repo": "ib-hero",
+      "name": "IB Hero",
+      "desc": "משחק קצב בסגנון גיטרה: שירים חופשיים, הקבצים שלך או גיטרה אמיתית מול המיקרופון",
+      "category": "פלטפורמה ופעולה",
+      "status": "ready",
+      "platforms": [
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "download",
+      "url": "https://israelb014.github.io/ib-hero/",
+      "repoUrl": "https://github.com/israelb014/ib-hero",
+      "releaseUrl": "https://github.com/israelb014/ib-hero/releases/tag/v1.0.1",
+      "image": "images/ib-hero.webp",
+      "updated": "2026-12-25",
+      "imageStamp": "2026-12-25T15:07:55Z"
+    },
+    {
+      "repo": "71",
+      "name": "71",
+      "desc": "חיית מחמד של כושר: יצור זוהר שבוקע מביצה וגדל מהצעדים, השינה, החלבון והרכיבות שלך",
+      "category": "סימולציה",
+      "status": "ready",
+      "platforms": [
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "download",
+      "url": "https://israelb014.github.io/71/download/",
+      "repoUrl": "https://github.com/israelb014/71",
+      "releaseUrl": "https://github.com/israelb014/71/releases/tag/v1.0.1",
+      "image": "images/71.webp",
+      "updated": "2026-12-25",
+      "imageStamp": "2026-12-25T14:57:59Z"
     },
     {
       "repo": "od-hazaza",
@@ -54,26 +112,6 @@
       "image": "images/od-hazaza.webp",
       "updated": "2026-12-24",
       "imageStamp": "2026-12-24T12:06:03Z"
-    },
-    {
-      "repo": "hatzava-hakatan",
-      "name": "הצבא הקטן",
-      "desc": "מגייסים חיילים ויוצאים למסע של 48 שלבים עד הקרב מול שר השדים",
-      "category": "פלטפורמה ופעולה",
-      "status": "ready",
-      "platforms": [
-        "browser",
-        "android",
-        "windows",
-        "linux"
-      ],
-      "type": "play",
-      "url": "https://israelb014.github.io/hatzava-hakatan/",
-      "repoUrl": "https://github.com/israelb014/hatzava-hakatan",
-      "releaseUrl": "https://github.com/israelb014/hatzava-hakatan/releases/tag/v1.2.1",
-      "image": "images/hatzava-hakatan.webp",
-      "updated": "2026-12-19",
-      "imageStamp": "2026-12-19T13:03:50Z"
     },
     {
       "repo": "mitbach-balagan",
@@ -212,44 +250,6 @@
       "imageStamp": "2026-12-14T21:15:05Z"
     },
     {
-      "repo": "ib-hero",
-      "name": "IB Hero",
-      "desc": "משחק קצב בסגנון גיטרה: שירים חופשיים, הקבצים שלך או גיטרה אמיתית מול המיקרופון",
-      "category": "פלטפורמה ופעולה",
-      "status": "ready",
-      "platforms": [
-        "android",
-        "windows",
-        "linux"
-      ],
-      "type": "download",
-      "url": "https://israelb014.github.io/ib-hero/",
-      "repoUrl": "https://github.com/israelb014/ib-hero",
-      "releaseUrl": "https://github.com/israelb014/ib-hero/releases/tag/v1.0.1",
-      "image": "images/ib-hero.webp",
-      "updated": "2026-12-14",
-      "imageStamp": "2026-12-14T21:13:13Z"
-    },
-    {
-      "repo": "71",
-      "name": "71",
-      "desc": "חיית מחמד של כושר: יצור זוהר שבוקע מביצה וגדל מהצעדים, השינה, החלבון והרכיבות שלך",
-      "category": "סימולציה",
-      "status": "ready",
-      "platforms": [
-        "android",
-        "windows",
-        "linux"
-      ],
-      "type": "download",
-      "url": "https://israelb014.github.io/71/download/",
-      "repoUrl": "https://github.com/israelb014/71",
-      "releaseUrl": "https://github.com/israelb014/71/releases/tag/v1.0.0",
-      "image": "images/71.webp",
-      "updated": "2026-12-14",
-      "imageStamp": "2026-12-14T21:12:55Z"
-    },
-    {
       "repo": "kfitsa-gdola",
       "name": "קפיצה גדולה",
       "desc": "פלטפורמר דו־ממדי בעברית: ארבעה עולמות, שלבי בונוס ושלושה בוסים",
@@ -372,6 +372,25 @@
       "image": "images/angry-tech.webp",
       "updated": "2026-07-24",
       "imageStamp": "site:14a56a9d3dba"
+    },
+    {
+      "repo": "ib-of-two",
+      "name": "IB of Two",
+      "desc": "משחק יריות בגוף שלישי לשני שכירי חרב, בשיתוף פעולה",
+      "category": "משחקים עם חברים",
+      "status": "wip",
+      "platforms": [
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "download",
+      "url": "https://israelb014.github.io/ib-of-two/",
+      "repoUrl": "https://github.com/israelb014/ib-of-two",
+      "releaseUrl": "https://github.com/israelb014/ib-of-two/releases/tag/v1.2.0",
+      "image": "images/ib-of-two.webp",
+      "updated": "2026-12-25",
+      "imageStamp": "2026-12-25T15:06:01Z"
     },
     {
       "repo": "hamoshav",
@@ -504,26 +523,6 @@
       "imageStamp": "2026-12-14T21:13:33Z"
     },
     {
-      "repo": "ib-bubble",
-      "name": "IB Bubble",
-      "desc": "פוצצו את כל הבועות! משחק ארקייד לשחקן אחד או לשניים.",
-      "category": "חשיבה ומילים",
-      "status": "wip",
-      "platforms": [
-        "browser",
-        "android",
-        "windows",
-        "linux"
-      ],
-      "type": "play",
-      "url": "https://israelb014.github.io/ib-bubble/",
-      "repoUrl": "https://github.com/israelb014/ib-bubble",
-      "releaseUrl": "https://github.com/israelb014/ib-bubble/releases/tag/v1.2.0",
-      "image": "images/ib-bubble.webp",
-      "updated": "2026-12-14",
-      "imageStamp": "2026-12-14T21:13:12Z"
-    },
-    {
       "repo": "kerav-tolaim",
       "name": "קרב תולעים",
       "desc": "משחק ארטילריה בתורות: שטח שנהרס, 12 כלי נשק, מחשב חכם, אתגרים ועד 4 קבוצות על מסך אחד",
@@ -542,6 +541,26 @@
       "image": "images/kerav-tolaim.webp",
       "updated": "2026-12-14",
       "imageStamp": "2026-12-14T21:14:36Z"
+    },
+    {
+      "repo": "ib-bubble",
+      "name": "IB Bubble",
+      "desc": "פוצצו את כל הבועות! משחק ארקייד לשחקן אחד או לשניים.",
+      "category": "חשיבה ומילים",
+      "status": "wip",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/ib-bubble/",
+      "repoUrl": "https://github.com/israelb014/ib-bubble",
+      "releaseUrl": "https://github.com/israelb014/ib-bubble/releases/tag/v1.2.0",
+      "image": "images/ib-bubble.webp",
+      "updated": "2026-12-14",
+      "imageStamp": "2026-12-14T21:13:12Z"
     },
     {
       "repo": "kfitsa-gdola-3d",
@@ -583,25 +602,6 @@
       "imageStamp": "2026-11-30T18:48:48Z"
     },
     {
-      "repo": "ib-of-two",
-      "name": "IB of Two",
-      "desc": "משחק יריות בגוף שלישי לשני שכירי חרב, בשיתוף פעולה",
-      "category": "משחקים עם חברים",
-      "status": "wip",
-      "platforms": [
-        "android",
-        "windows",
-        "linux"
-      ],
-      "type": "download",
-      "url": "https://israelb014.github.io/ib-of-two/",
-      "repoUrl": "https://github.com/israelb014/ib-of-two",
-      "releaseUrl": "https://github.com/israelb014/ib-of-two/releases/tag/v1.2.0",
-      "image": "images/ib-of-two.webp",
-      "updated": "2026-11-29",
-      "imageStamp": "2026-11-29T17:00:02Z"
-    },
-    {
       "repo": "alufei-hashelet",
       "name": "אלופי השלט",
       "desc": "משחק אנדרואיד שמלמד ילדים ללכת, לנהוג ולכוון עם שלט DualSense",
@@ -630,7 +630,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/tech-ninja.webp",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "imageStamp": "soon"
     },
     {
@@ -645,7 +645,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/super-technai.webp",
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "imageStamp": "soon"
     }
   ],
