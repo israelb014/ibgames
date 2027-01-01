@@ -32,8 +32,8 @@
       "repoUrl": "https://github.com/israelb014/merotz-wiki",
       "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.4",
       "image": "images/merotz-wiki.webp",
-      "updated": "2026-12-31",
-      "imageStamp": "2026-12-31T01:49:43Z"
+      "updated": "2027-01-01",
+      "imageStamp": "2027-01-01T01:59:12Z"
     },
     {
       "repo": "hatzava-hakatan",
@@ -630,7 +630,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/tech-ninja.webp",
-      "updated": "2026-12-31",
+      "updated": "2027-01-01",
       "imageStamp": "soon"
     },
     {
@@ -645,7 +645,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/super-technai.webp",
-      "updated": "2026-12-31",
+      "updated": "2027-01-01",
       "imageStamp": "soon"
     }
   ],
