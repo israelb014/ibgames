@@ -32,8 +32,8 @@
       "repoUrl": "https://github.com/israelb014/merotz-wiki",
       "releaseUrl": "https://github.com/israelb014/merotz-wiki/releases/tag/v1.1.4",
       "image": "images/merotz-wiki.webp",
-      "updated": "2027-01-01",
-      "imageStamp": "2027-01-01T01:59:12Z"
+      "updated": "2027-01-02",
+      "imageStamp": "2027-01-02T02:06:40Z"
     },
     {
       "repo": "hatzava-hakatan",
@@ -523,26 +523,6 @@
       "imageStamp": "2026-12-14T21:13:33Z"
     },
     {
-      "repo": "ib-bubble",
-      "name": "IB Bubble",
-      "desc": "פוצצו את כל הבועות! משחק ארקייד לשחקן אחד או לשניים.",
-      "category": "חשיבה ומילים",
-      "status": "wip",
-      "platforms": [
-        "browser",
-        "android",
-        "windows",
-        "linux"
-      ],
-      "type": "play",
-      "url": "https://israelb014.github.io/ib-bubble/",
-      "repoUrl": "https://github.com/israelb014/ib-bubble",
-      "releaseUrl": "https://github.com/israelb014/ib-bubble/releases/tag/v1.2.0",
-      "image": "images/ib-bubble.webp",
-      "updated": "2026-12-14",
-      "imageStamp": "2026-12-14T21:13:12Z"
-    },
-    {
       "repo": "kerav-tolaim",
       "name": "קרב תולעים",
       "desc": "משחק ארטילריה בתורות: שטח שנהרס, 12 כלי נשק, מחשב חכם, אתגרים ועד 4 קבוצות על מסך אחד",
@@ -561,6 +541,26 @@
       "image": "images/kerav-tolaim.webp",
       "updated": "2026-12-14",
       "imageStamp": "2026-12-14T21:14:36Z"
+    },
+    {
+      "repo": "ib-bubble",
+      "name": "IB Bubble",
+      "desc": "פוצצו את כל הבועות! משחק ארקייד לשחקן אחד או לשניים.",
+      "category": "חשיבה ומילים",
+      "status": "wip",
+      "platforms": [
+        "browser",
+        "android",
+        "windows",
+        "linux"
+      ],
+      "type": "play",
+      "url": "https://israelb014.github.io/ib-bubble/",
+      "repoUrl": "https://github.com/israelb014/ib-bubble",
+      "releaseUrl": "https://github.com/israelb014/ib-bubble/releases/tag/v1.2.0",
+      "image": "images/ib-bubble.webp",
+      "updated": "2026-12-14",
+      "imageStamp": "2026-12-14T21:13:12Z"
     },
     {
       "repo": "kfitsa-gdola-3d",
@@ -630,7 +630,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/tech-ninja.webp",
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "imageStamp": "soon"
     },
     {
@@ -645,7 +645,7 @@
       "repoUrl": null,
       "releaseUrl": null,
       "image": "images/super-technai.webp",
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "imageStamp": "soon"
     }
   ],
